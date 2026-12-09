@@ -7,6 +7,9 @@ pass, fixed, or open (with a reason for the report).
 - [ ] The style matches the audience and feeling from the brief; it is not the same look as the last build.
 - [ ] One signature move is visible and done well; nothing else competes with it.
 - [ ] The Direction Card in the report matches what was built.
+- [ ] The taste checklist in `taste.md` section 8 passes (visitor and belief written, fonts, icons
+      and colours chosen for this project with a reason each, real thing in the first screen).
+- [ ] Every device mockup passes the zero-mistake checklist in `mockups.md` section 6.
 
 ## Attention (`attention.md`)
 - [ ] Every screen has one main thing, marked `data-attention="main"`, and a planned order of first looks.

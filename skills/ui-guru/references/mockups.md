@@ -26,6 +26,11 @@ hardware. The frames are original drawings with real-world proportions.
    fonts, colours, icon set and real-looking data from the customer's world. Then scale the whole
    frame down with `transform: scale()` or container units, so text and spacing shrink together
    like a real screenshot. Never lay out the UI at the shrunken size.
+   **Mind the scale factor** (displayed width ÷ real width). Text that must be read needs a real
+   size of at least 11 ÷ factor: a phone shown 300px wide is scaled by about 0.76, so readable text
+   is 15px or more in the real layout. Marketing shots therefore set the screen as a *poster*: one
+   big moment, fewer elements, type 1.3 to 1.6× the app's usual size. Below that, text is
+   deliberately skeletal (bars), never tiny real words.
 3. **Draw the frame around it** from the proportions in section 3: outer radius, bezel, inner
    radius = outer − bezel (concentric), camera or island, side keys on the correct sides.
 4. **Light it:** one light source for the whole section. A soft contact shadow under the device and
@@ -81,7 +86,8 @@ A frame on a blank page reads as a diagram; a frame in a scene reads as a produc
 | Large crop | one part of the UI at 150 to 200%, bleeding off the edge |
 | Isometric stack | UI layers separated in 3D for architecture stories |
 
-Scene rules: one device per scene, filling 60 to 80% of the scene width; size in container units
+Scene rules: one device per scene, filling 60 to 80% of the scene's limiting dimension (height for
+a portrait phone, width for a laptop or display); size in container units
 (`container-type: inline-size` on the scene, widths in `cqw`) so the shot keeps its proportions at
 every width; perspective 1,600 to 2,400px with rotations under 12deg; decorative parts
 `aria-hidden`, the scene labelled with what the screen shows.
@@ -119,7 +125,8 @@ Screen
 
 Light and placement
 - [ ] Every shadow in the section falls the same way; a contact shadow sits under the device.
-- [ ] The device is large in its scene (60 to 80%) and never touches the section edge unless it
+- [ ] Readable text is at least 11px at the displayed size (real size ≥ 11 ÷ scale factor).
+- [ ] The device fills 60 to 80% of the scene's limiting dimension and never touches the section edge unless it
       bleeds on purpose.
 - [ ] At 390 wide the shot is replaced by the phone alone or a crop; a desktop screenshot is never
       shrunk to phone width.
@@ -141,7 +148,7 @@ Motion (if any)
 
 ```css
 .shot   { container-type: inline-size; aspect-ratio: 4 / 3; display: grid; place-items: center; }
-.phone  { --w: 34cqw; --r: calc(var(--w) * .15); --b: calc(var(--w) * .033);
+.phone  { --w: 26cqw;   /* 26cqw wide → about 75% of a 4:3 scene's height */ --r: calc(var(--w) * .15); --b: calc(var(--w) * .033);
           width: var(--w); aspect-ratio: 9 / 19.5; padding: var(--b); border-radius: var(--r);
           background: oklch(0.16 0.004 260);
           box-shadow: 0 1px 0 1px oklch(1 0 0 / .08) inset,           /* lit rim */

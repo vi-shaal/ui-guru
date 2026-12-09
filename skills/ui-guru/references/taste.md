@@ -46,7 +46,7 @@ Two systems cover almost every strong site:
 
 | System | Families | Seen on |
 |---|---|---|
-| **Product** | one grotesk for display and text + one mono for labels, data and eyebrows (+ one accent face used once or twice: a serif italic, a pixel or hand face) | software, AI tools, developer products, fintech |
+| **Product** | one grotesk for display and text + one mono for labels, data and code (+ one accent face used once or twice: a serif italic, a pixel or hand face) | software, AI tools, developer products, fintech |
 | **Studio** | one expressive display face (huge grotesk, wide, condensed or a light serif) + one quiet text sans | agencies, portfolios, brand studios |
 
 Measured display settings (desktop, 1440px):
@@ -64,8 +64,9 @@ Measured display settings (desktop, 1440px):
   the tightest values (a 130px light can sit at -0.09em, a 52px medium at -0.01em). Body is 0.
 - **Body text** is 16 to 20px, weight 400 (sometimes 500 for small UI), line height 1.4 to 1.5,
   colour at 60 to 70% of the ink (still 4.5:1).
-- **Mono labels** are 11 to 12px, often uppercase with +0.04 to +0.08em tracking, used for
-  eyebrows ("DATA :", "01 / RESEARCH"), stats and code.
+- **Mono labels** are 11 to 12px, used for stats, data, code, captions, table headers and labels
+  inside product UI. Many measured sites also put a tracked mono label above each heading; this
+  skill does not (house rule 1, no eyebrows): the heading itself names the chapter.
 - **The italic turn:** a light serif headline whose second line is the italic of the same face
   ("You plan the trip. *We carry the bags.*"). It reads human and premium in one move.
 - **Uppercase display** belongs to studios and posters only, with tracking near -0.06em at 100px+.
@@ -97,14 +98,14 @@ habit, and pick again for the next project.
 ## 4. Section flows, as measured
 
 ### Product page (10,000 to 19,000px tall)
-1. Thin announcement bar (one line, a link).
+1. Optional: a one-line announcement, only when there is real news to link to (`hero.md`).
 2. Nav: logo left, 4 to 6 links centred or left, sign-in + primary pill right.
 3. **Hero:** headline (often two short lines with a turn), one-line sub, one primary action or an
    email field with an inline button, sometimes a rating row. Then the product itself, large.
-4. Logo strip in ink at 50 to 60% opacity.
+4. Logo strip of real customers in ink at 50 to 60% opacity (none if there are none yet).
 5. **The problem**, stated plainly in one big sentence.
-6. **3 to 5 feature chapters.** Each: mono eyebrow, h2, one paragraph, real product UI. Alternate
-   sides or stack; some pin while the UI changes on scroll.
+6. **3 to 5 feature chapters.** Each: an h2 that names the chapter and its benefit, one paragraph,
+   real product UI. Alternate sides or stack; some pin while the UI changes on scroll.
 7. **Proof:** numbers with units, quotes with names and roles, a case-study card.
 8. **Fits your stack:** integrations grid.
 9. **Trust:** security, compliance, uptime, for buyers who need it.
@@ -113,13 +114,13 @@ habit, and pick again for the next project.
 12. Dense footer: 4 to 6 link columns, small legal line, a large wordmark optional.
 
 ### Studio site (4,000 to 13,000px)
-1. Optional preloader (a counter 0 to 100% or the wordmark), under 1.5s.
-2. **A giant claim or wordmark**, or full-bleed showreel video.
-3. **Selected work:** one project per full-height band, media first, title and sector small.
-4. Services as a short list, not cards.
-5. Clients and awards, quiet.
-6. Contact: "Let's talk" as a pill with a live dot, or a huge mailto line.
-7. Footer with the archive, socials, local time.
+1. **A giant claim or wordmark**, or full-bleed showreel video (poster frame first, so the page
+   reads at once; no preloader for show, house rule 13).
+2. **Selected work:** one project per full-height band, media first, title and sector small.
+3. Services as a short list, not cards.
+4. Clients and awards, quiet.
+5. Contact: "Let's talk" as a pill with a live dot, or a huge mailto line.
+6. Footer with the archive, socials, local time.
 
 ### Consumer product (phone plans, money, health, learning)
 Hero with a centred statement and the product on a phone, then plan or price in one card, "how it
@@ -144,9 +145,11 @@ with garbled text or hands. Sources and placeholders: `placeholders.md`.
 ## 6. Motion, as measured
 
 - **Studios and editorial sites:** smooth scroll (`smooth-scroll.md`), large reveals (text by word
-  or line, media by clip-path), a preloader, cursor followers on work.
+  or line, media by clip-path), cursor followers on work. A loading moment only covers a real
+  wait (house rule 13).
 - **Product sites:** CSS keyframes (10 to 60 per page), sticky feature chapters, a canvas or
-  shader texture in the hero at most, numbers that count up once, blurred-to-sharp reveals. Heavy
+  shader texture in the hero at most, numbers that count up once, media that rises or unclips
+  into place (no blur-in on type, except the blur-dissolve hero of fluid styles, `hero.md`). Heavy
   WebGL is rare; the product UI is the show.
 - **Living product UI:** one thing changes inside a frame every 3 to 5s (a row arrives, a status
   flips). It proves the product works.
@@ -159,7 +162,7 @@ with garbled text or hands. Sources and placeholders: `placeholders.md`.
   first ("You write the brief. We ship the site.").
 - h2s are claims or questions with a wink ("The best part? There's no setup."), not labels
   ("Features").
-- Eyebrows name the chapter in mono ("SCHEDULING :"), not hype.
+- No eyebrow labels above headings (house rule 1); the h2 carries the chapter name.
 - Buttons say the action and the object ("Book a demo", "Start free trial", "See the work").
 
 ## 8. Taste checklist (run before showing anything)
