@@ -18,7 +18,7 @@ controls, slow fluid motion. Calm and premium, never neon. Dials C4 Co2 D2 M3 O3
 
 ## Type
 - **Families: one serif display + one neutral sans + optional mono for data.**
-- Free picks (display): **Instrument Serif** (regular + italic), **Newsreader** (display opsz),
+- Free candidates (display; choose per project with `typography.md` section 1): **Instrument Serif** (regular + italic), **Newsreader** (display opsz),
   **Fraunces** (soft, opsz high, SOFT 50). Text: **Geist**, **Hanken Grotesk**, **Onest**.
   Mono: **Geist Mono**, **JetBrains Mono**.
 - Paid upgrades: PP Editorial New, GT Super, Ogg; text: Söhne, ABC Diatype.
@@ -60,6 +60,7 @@ kit's `shader-waves.js` with the glow colours. Avatars: DiceBear **Glass** or **
 agents, **Notionists** (CC0) for people.
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Phosphor Light or Regular, or Hugeicons Stroke Rounded at 1.5px stroke. One library.
 
 ## Motion (intensity 3, fluid temperament)

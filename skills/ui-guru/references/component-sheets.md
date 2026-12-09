@@ -45,8 +45,8 @@ count; that warning is expected on a sheet.
 ## 4. The pieces
 
 - **Line icons in tiles** give each card its anchor: a bolt on a "Design review" card, a flame on
-  a streak, a bicycle on a workout, a palette on a stats tile. One set, one weight (Phosphor
-  Regular). Icon 20 to 28px inside a 40 to 56px circle or rounded square: a pale tint of the card's
+  a streak, a bicycle on a workout, a palette on a stats tile. One set, one weight, chosen for
+  the project (`icons.md` section 3). Icon 20 to 28px inside a 40 to 56px circle or rounded square: a pale tint of the card's
   hue with the icon one step darker, or a saturated fill with a white icon and a 4px pale ring drawn
   as a `border`. A product shot without a photo is a 56 to 72px icon on a tinted panel.
   No 3D icon art or emoji art: they read as stock decoration and clash with the line icons.

@@ -14,7 +14,7 @@ Dials C5 Co5 D3 M4 O4.
 
 ## Type
 - **Families: one chunky display + one plain text sans.**
-- Free picks (display): **Cabinet Grotesk Black**, **Clash Grotesk Bold**, **Tanker**, **Chubbo**,
+- Free candidates (display; choose per project with `typography.md` section 1): **Cabinet Grotesk Black**, **Clash Grotesk Bold**, **Tanker**, **Chubbo**,
   **Boxing**, **Bricolage Grotesque ExtraBold**, **Anton** (condensed, overused: only when it fits).
   Text: **Satoshi**, **General Sans**. Script accent: **Pencerio** or **Comico** (Fontshare).
 - Paid upgrades: PP Right Grotesk, Druk, GT Flexa Compressed, Cooper Black.
@@ -42,6 +42,7 @@ Illustrated characters and stickers (SVG), collection item cards. Avatars: DiceB
 CC0 first: **Pixel Art**, **Thumbs**, **Open Peeps**.
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Phosphor Bold/Fill, or custom illustrated icons; never thin lines here.
 
 ## Motion (intensity 4)

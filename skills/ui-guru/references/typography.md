@@ -2,22 +2,50 @@
 
 Type carries most of a site's identity. Choose it first, set it precisely, load it fast.
 
-## 1. How many fonts
+**There is no house font.** Every project gets its own pair, picked from the audience and voice
+with the method below. The faces named in this guide are a pool of free, premium-grade options, not
+defaults; using the same pair on two unrelated projects is a miss. `foundation.css` ships with
+`"choose-…"` placeholders in its font tokens, and `ui_lint.py` fails (`font-unchosen`) until they
+are replaced. The measured numbers behind strong sites are in `taste.md` section 2.
 
-| Situation | Families | Example |
-|---|---|---|
-| Default | **2**: one display/text family + one contrast family (mono, serif or sans) | Geist + Geist Mono; Instrument Serif + Switzer |
-| Strong single voice | **1** family, several weights or a variable axis | GSAP uses one display face for everything |
-| Editorial with code or data | **3** maximum: display serif + text sans + mono | Gambetta + General Sans + JetBrains Mono |
+## 1. Choose for this project (in this order)
 
-- Never more than 3 families. Never two sans faces that look alike (Satoshi + General Sans).
+1. **Voice.** Turn the three adjectives from the brief into a family class:
+
+   | Voice | Display class | Text class |
+   |---|---|---|
+   | exact, technical, calm | neutral or neo-grotesk | same family, or a mono for labels |
+   | warm, human, caring | light serif with a true italic, or a humanist sans | humanist or soft grotesk |
+   | bold, loud, cultural | condensed, wide or heavy display grotesk | calm neutral sans |
+   | playful, friendly | rounded or quirky grotesk, chunky serif | friendly geometric sans |
+   | luxury, quiet | high-contrast serif or very light grotesk | light neutral sans |
+   | editorial, literary | text-to-display serif | grotesk or the serif's text cut |
+
+2. **Audience and sector.** Money and health want legibility and trust (open apertures, tabular
+   figures). Developers expect a good mono. Culture and fashion tolerate extremes. Children and
+   older readers need larger x-height and 18px+ body.
+3. **Languages and features.** The face must cover every script the site needs, have the weights
+   the scale needs, real italics if the voice uses them, and tabular numbers for any data.
+4. **Distinctness.** Avoid what the competitors in the brief use and what the last project used.
+   Avoid the banned list (section 3).
+5. **Shortlist three pairs, set the hero headline in each, keep the one that says the brief.** Name
+   the pair and the reason in the report ("light serif with italic: the brief says warm and
+   expert").
+
+## 1b. How many fonts
+
+| Situation | Families |
+|---|---|
+| Product (software, tools, fintech) | **2**: one grotesk for display and text + one mono for labels and data |
+| Studio, portfolio, brand | **2**: one expressive display face + one quiet text sans |
+| Strong single voice | **1** family, several weights or a variable axis |
+| Editorial with code or data | **3** maximum: display serif + text sans + mono |
+
+- Never more than 3 families. Never two sans faces that look alike.
 - Weights per family: 2 to 3 (e.g. 400, 500, 600). A variable font counts as one file; still use
   at most 3 named weights in the UI.
-- An accent face (serif italic word in a sans heading, a script tag) counts as a family and is used
-  once or twice per page.
-- Measured on real award-level sites: Linear (Inter Variable + Berkeley Mono), hairline (Geist +
-  Geist Mono + Instrument Serif italic for one word), GSAP (one family: PP Mori), React Bits (Geist
-  + Geist Mono), Walton report (compressed serif + serif + Mona Sans). Two is normal; three is the ceiling.
+- An accent face (a serif italic word in a sans heading, a pixel or hand-drawn face for one label)
+  counts as a family and is used once or twice per page.
 
 ## 2. Sources and licences
 
@@ -51,7 +79,7 @@ report.
 
 Inter may appear only when the client's brand already uses it (say so in the report).
 
-## 4. The library (free, premium-grade)
+## 4. The pool (free, premium-grade; choose per project, never by habit)
 
 ### Sans: neutral to neo-grotesk (trust, precision)
 | Font | Source | Weights / axes | Best in |
@@ -124,7 +152,7 @@ General Sans, Geist).
 | Azeret Mono | Google | geometric labels |
 | Disket Mono, Heming | free downloads (check the licence) | grid-based display mono / variable mono for labels |
 
-## 5. Pairings that work
+## 5. Pairings by voice (starting points to test, not defaults)
 
 | Pairing | Mood |
 |---|---|
@@ -164,7 +192,7 @@ Use a fluid scale with `clamp()`; desktop ratio about 1.25 to 1.333 for UI, up t
 
 | Role | Desktop | Phone (390) | Weight | Line height | Tracking |
 |---|---|---|---|---|---|
-| Display / h1 | 56 to 96 (style decides; editorial up to 200) | 36 to 48 | 500 to 600 (serif 300 to 400) | 0.9 to 1.05 | -0.02 to -0.045em |
+| Display / h1 | 48 to 96 (studio up to 200+) | 36 to 48 | 300 to 500 (600 only for open grotesks) | 0.85 to 1.05 | -0.01 to -0.05em (light weights to -0.09em) |
 | H2 | 36 to 56 | 28 to 36 | 500 to 600 | 1.05 to 1.15 | -0.02 to -0.03em |
 | H3 / card title | 20 to 24 | 18 to 20 | 500 to 600 | 1.25 | -0.01em |
 | Lead / sub | 18 to 22 | 17 to 18 | 400 | 1.5 | -0.005em |

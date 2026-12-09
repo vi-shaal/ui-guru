@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Taste: new `references/taste.md` (30 guides now). How studios decide (the visitor, the one belief, the proof,
+  the one idea), then the type, colour, section-flow, imagery, motion and copy values measured on award-level
+  studio and product sites, and a taste checklist. Read before choosing a direction.
+- No house font and no house icon set. `typography.md` and `icons.md` now start with a method to choose for each
+  project; the faces and sets they list, and those in the style files, are candidates. `foundation.css` ships
+  `choose-...` placeholders and `ui_lint.py` fails (`font-unchosen`) until real fonts are set.
+- Icons: how good sets are drawn (24 grid, keylines, one stroke, caps and joins, knockouts, modifier badges, line,
+  solid and duotone styles), where to find free sets, and a new `icon-stroke-mix` warning for mixed stroke widths.
+- Mockups are generated from scratch for each project. The device kit (`assets/mockups`) and the mockups example
+  are gone; `references/mockups.md` gives real device proportions, the method (lay the UI out at the device's
+  resolution, then scale) and a zero-mistake checklist.
+- Mobile app screens: patterns from category-leading learning, money, food, chat and health apps
+  (`screens.md` section 7).
 - First looks: large headlines now count for more, so small colour blocks no longer outrank them.
 - First looks: new `references/attention.md` (28 guides now). Every screen gets one main thing and a planned order
   of first looks. After the refine pass the agent estimates where attention goes, changes one thing, measures

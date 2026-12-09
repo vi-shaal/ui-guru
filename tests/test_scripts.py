@@ -163,8 +163,27 @@ class UiLint(Tmp):
         (self.dir / "app.js").write_text("dragDrop(document.querySelector('.kanban'));", encoding="utf-8")
         self.assertNotIn("drag-missing", run("ui_lint.py", str(self.dir)).stdout)
 
+    def test_flags_unchosen_font(self) -> None:
+        f = self.dir / "fonts.css"
+        f.write_text(':root { --font-display-stack: "choose-display", sans-serif; }', encoding="utf-8")
+        self.assertIn("font-unchosen", run("ui_lint.py", str(f)).stdout)
+        f.write_text(':root { --font-display-stack: "Gambetta", serif; }', encoding="utf-8")
+        self.assertNotIn("font-unchosen", run("ui_lint.py", str(f)).stdout)
+
+    def test_skill_foundation_needs_fonts_chosen(self) -> None:
+        out = run("ui_lint.py", str(ROOT / "skills" / "ui-guru" / "assets" / "foundation.css")).stdout
+        self.assertIn("font-unchosen", out)
+
+    def test_flags_mixed_icon_strokes(self) -> None:
+        icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}"><path d="M5 12h14"/></svg>'
+        f = self.dir / "icons.html"
+        f.write_text('<html lang="en"><body>' + icon.format(w="1.5") + icon.format(w="1.50") + '</body></html>', encoding="utf-8")
+        self.assertNotIn("icon-stroke-mix", run("ui_lint.py", str(f)).stdout)
+        f.write_text('<html lang="en"><body>' + icon.format(w="1.5") + icon.format(w="2") + '</body></html>', encoding="utf-8")
+        self.assertIn("icon-stroke-mix", run("ui_lint.py", str(f)).stdout)
+
     def test_shipped_examples_pass(self) -> None:
-        for demo in ("mellow", "switchyard", "tessera", "components", "mockups"):
+        for demo in ("mellow", "switchyard", "tessera", "components"):
             with self.subTest(demo=demo):
                 p = run("ui_lint.py", str(ROOT / "examples" / demo), "--quiet")
                 self.assertEqual(p.returncode, 0, p.stdout)

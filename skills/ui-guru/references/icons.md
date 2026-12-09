@@ -1,70 +1,100 @@
 # Icons
 
-One library per page, chosen for the style, drawn at one stroke weight that matches the type.
-Icons support words, and replace them only for controls with a conventional icon whose subject the
-context names (previous / next, close, more, add, refresh, view modes...). The decision rule for
-each button, icon only, icon + label or words: `components.md` section 2.
+One icon style per site, chosen for this project, drawn at one stroke weight that matches the type.
+There is no house library: pick the set (or draw a custom set) from the voice and the type, the
+same way fonts are picked (`typography.md` section 1). Icons support words, and replace them only
+for controls with a conventional icon whose subject the context names (previous / next, close,
+more, add, refresh, view modes...). The decision rule for each button, icon only, icon + label or
+words: `components.md` section 2.
 
-## 1. The approved libraries
+## 1. What a good icon set is made of
 
-| Library | Licence | Set | Character | Packages (checked Nov 2026) |
-|---|---|---|---|---|
-| **Phosphor** | MIT | 1,512 icons × 6 weights: Thin, Light, Regular, Bold, Fill, Duotone | the most versatile premium set; weights match any type weight | `@phosphor-icons/react` (use `…Icon` names, e.g. `ArrowRightIcon`; RSC: `@phosphor-icons/react/ssr`), `@phosphor-icons/vue`, `phosphor-svelte`, `@phosphor-icons/web` (CDN), `@phosphor-icons/core` (raw SVG) |
-| **Iconoir** | MIT | 1,600+ icons, 1.5px stroke (adjustable) | light, elegant, slightly rounded | `iconoir-react`, `@iconoir/vue`, `iconoir` (CSS/SVG) |
-| **Hugeicons (free)** | MIT | about 6,100 free icons in Stroke Rounded | friendly, modern, large range for product UI | `@hugeicons/react` + `@hugeicons/core-free-icons` (also `/vue`, `/svelte`) |
-| **Tabler** | MIT | 5,900+ icons, 2px stroke (adjustable) | technical, consistent, good for dashboards | `@tabler/icons-react`, `-vue`, `-svelte`, `@tabler/icons-webfont` |
-| **Material Symbols** | Apache 2.0 | variable font: FILL, wght 100 to 700, GRAD, opsz; Outlined / Rounded / Sharp | Material-flavoured, best for Soft Expressive | Google Fonts CSS, `material-symbols` (font), `@material-symbols/svg-400` |
-| **Remix Icon** | Apache 2.0 | 3,000+ in line and fill | neutral, good line/fill pairs | `remixicon` |
-| **Radix Icons** | MIT | 300+ at 15×15 | crisp tiny UI icons for dense apps | `@radix-ui/react-icons` |
+Read off strong commercial and open sets. Use these to judge a library before picking it, and to
+draw any icon the chosen set lacks so it cannot be told apart.
 
-Paid upgrades when the client licenses them: Central Icon System, Streamline, Untitled UI Pro icons,
-Nucleo.
+| Property | The standard |
+|---|---|
+| **Grid** | 24 × 24 with a 2px live-area padding (icons draw inside 20 × 20). Dense UI sets: 16 or 20. |
+| **Keylines** | shared shapes so icons weigh the same: a 20px circle, an 18px square, a 20 × 16 landscape and a 16 × 20 portrait rectangle. A circle icon looks as big as a square icon only because it is drawn slightly larger. |
+| **Stroke** | one width for the whole set: 1.5px is the modern default at 24 (light, precise), 2px for bold or playful voices, 1 to 1.25px for luxury and editorial. Never mixed. |
+| **Caps and joins** | round caps and round joins for friendly, modern sets; square caps and miter joins for technical or brutal sets. Never mixed in one set. |
+| **Corner radius** | one radius on every rectangle (2 to 4px at 24), concentric where shapes nest. |
+| **Knockouts** | where a badge or a second shape overlaps (a plus on a calendar, a clock on a window), the shape behind is cut with a gap equal to the stroke (1.5px). Shapes never touch or cross. |
+| **Modifier badges** | plus, minus, check, cross, clock, lock sit in the bottom-right corner at about 9 to 10px, always the same place and size across the set. |
+| **Detail budget** | 2 to 4 strokes inside the outline at 24. Details smaller than 2px vanish at 16px. |
+| **Optical centring** | play and arrow icons shift towards their point; a triangle is centred by its mass, not its box. |
+| **Pixel snapping** | strokes of odd widths sit on half pixels, even widths on whole pixels, so 1x screens stay crisp. |
 
-## 2. Not allowed
+### The styles of one set
+A complete set ships one drawing in several styles. Use them for meaning, not decoration:
+
+| Style | What it is | Use for |
+|---|---|---|
+| **Line** (linear) | outline at the set's stroke | default everywhere |
+| **Solid** (bold, fill) | filled silhouette, inner details cut out as negative space | the selected or active state (tab bar, nav, toggles), and small sizes on busy grounds |
+| **Duotone** (duo colour, bulk) | one shape at full ink, a second at 20 to 40% opacity or a second colour | feature tiles, empty states, onboarding; never inline in text |
+| **Two-colour solid** | solid shapes in one dark ink on a saturated field | posters, marketing bands, stickers |
+| 3D, clay, glass, skeuomorphic, illustrated | rendered objects | illustration, not interface icons; one per section at most |
+
+Line for rest, solid for selected is the pattern most mobile tab bars and sidebars follow.
+
+## 2. Where to get them (free; check each licence)
+
+| Source | Licence | Character |
+|---|---|---|
+| Phosphor | MIT | 6 weights (thin to bold, fill, duotone) of one drawing; very versatile |
+| Iconoir | MIT | 1.5px, slightly rounded, elegant |
+| Hugeicons (free set) | MIT | large stroke-rounded set for product UI |
+| Tabler | MIT | 2px technical, huge range for dashboards |
+| Material Symbols | Apache 2.0 | variable font (fill, weight, grade, optical size); rounded, outlined, sharp |
+| Remix Icon | Apache 2.0 | neutral line and fill pairs |
+| Radix Icons | MIT | crisp 15 × 15 for dense apps |
+| Mingcute, Solar, Majesticons, Akar, Basil, Pixelarticons | open licences (check each) | distinct voices: soft, duotone-first, pixel |
+| Iconify / icones.js.org | index of 200,000+ open icons | search across sets; still use one set per site |
+| Simple Icons | CC0 paths (trademarks apply) | brand logos only |
+
+Paid sets are fine when the client licenses them. A custom set drawn to the rules in section 1 is
+the strongest choice for a brand with a clear idea (a few product-specific glyphs, arrows that
+match the logo's angle).
+
+## 3. Choosing the set for this project
+
+1. **Match the type.** Stroke weight follows the text weight at the size icons appear (text 400 →
+   1.5px; text 500 to 600 → 1.75 to 2px; light display serif → 1 to 1.25px). Rounded terminals in
+   the font → round caps; sharp grotesk or mono → square caps are allowed.
+2. **Match the voice.** Exact and technical → precise 1.5px line, square-ish corners. Warm →
+   rounded caps, soft corners, duotone tiles. Playful → 2px rounded or solid two-colour. Luxury →
+   almost none, hairline 1px. Developer → line icons at 16px next to mono labels.
+3. **Check coverage.** List every icon the screens need first; pick a set that has them all, or
+   plan to draw the gaps to section 1.
+4. **Decide the state rule.** Line at rest, solid when selected (or fill axis on a variable set).
+5. Name the set, weight and reason in the report ("1.5px round line: matches the soft grotesk").
+
+## 4. Not allowed
 
 - **react-icons** (a grab-bag of mixed sets that leads to mixed styles and big bundles).
-- Mixing two libraries on one page (brand logos excepted).
-- Emoji as icons or bullets, and 3D emoji or 3D icon packs as pictures (use a line icon in a tinted tile).
-- Font Awesome free as the main set (dated, generic), Ionicons, Feather (unmaintained; Lucide forked it).
-- **Lucide** as a deliberate choice: it is the shadcn default seen on every template. Keep it only
-  when the project already uses it throughout (say so in the report); otherwise swap to Phosphor or
-  Hugeicons (`components.json` `iconLibrary` can be changed for new shadcn components).
+- Mixing two libraries on one page (brand logos excepted). `ui_lint.py`: `icon-mix`.
+- Mixing stroke widths across icons on one page. `ui_lint.py`: `icon-stroke-mix` (inline 24-grid
+  SVGs).
+- Emoji as icons or bullets, and 3D emoji or 3D icon packs as interface icons.
+- Font Awesome free as the main set, Ionicons, Feather (dated or unmaintained).
+- Lucide by default: it is the template default seen everywhere. Keep it only when the project
+  already uses it throughout (say so in the report).
 - Apple SF Symbols on the web (Apple's licence forbids it outside Apple platforms).
 - Icons in coloured circles above every card title.
 
-## 3. Choosing by style
-
-| Style | Library and weight |
-|---|---|
-| Swiss Minimal | Phosphor Regular or Iconoir |
-| Dark Precision | Phosphor Light/Regular at 16px, or Hugeicons Stroke Rounded |
-| Editorial Warm | very few; Iconoir (stroke 1.25) or Phosphor Light |
-| Warm Glow | Phosphor Regular/Bold, or Hugeicons Stroke Rounded |
-| Glass Depth | Phosphor Fill/Duotone in lit tiles, Regular elsewhere; or Hugeicons |
-| Grain Atmosphere | Iconoir or Phosphor Thin/Light |
-| Playful Pop | Phosphor Bold/Fill, or Hugeicons Stroke Rounded at stroke 2 |
-| Bold Kinetic | Phosphor Bold, or custom drawn arrows and brackets |
-| Soft Expressive | Material Symbols Rounded (filled = selected) |
-| Luxury Quiet | almost none; Iconoir at stroke 1 or Phosphor Thin |
-| Technical Line | Phosphor Light or Iconoir at 1.5px to match the drawings |
-| Soft Organic | Phosphor Light or Iconoir |
-| Fintech Premium | Phosphor Regular/Duotone, or Hugeicons Stroke Rounded |
-| Sticker Bold | Phosphor Bold/Fill, or illustrated icons |
-| Dashboards (any style) | the style's pick at 16px; Tabler if the app needs a huge range |
-
-## 4. Size and stroke
+## 5. Size and stroke in use
 
 - Size to the text it sits with: icon ≈ 1.15 to 1.25 × the font size (16px text → 18 to 20px icon;
   13px nav → 16px icon). Standalone UI icons: 16 (dense), 20 (default), 24 (touch, mobile nav).
-- Stroke matches the type weight: text 400 → stroke 1.5 (Phosphor Regular / Light at small sizes);
-  text 500 to 600 → stroke 1.75 to 2 (Regular / Bold); thin display serif → Light or Thin.
-- One weight across the page. Fill or Duotone only for selected/active states or lit tiles.
+- One weight across the page. Fill or duotone only for selected/active states or feature tiles.
 - Colour: `currentColor`, usually ink-2, ink on hover/active, accent only for the one highlighted
-  state. Never multi-colour icons unless the set is Duotone by design.
-- Strokes stay crisp: use icons at their design grid sizes (16, 20, 24, 32) or let the library
-  scale strokes; avoid 17px or 22px with 1px strokes on 1x screens.
+  state. Never multi-colour icons unless the set is duotone by design.
+- Use icons at their design sizes (16, 20, 24, 32) or let the library scale strokes; avoid 17px or
+  22px with 1px strokes on 1x screens. With `vector-effect: non-scaling-stroke` a custom set keeps
+  its stroke at any size.
 
-## 5. Alignment
+## 6. Alignment
 
 - Next to text, align the icon to the first line (the `1lh` box method in layout.md section 6),
   never to the middle of a multi-line block.
@@ -73,35 +103,28 @@ Nucleo.
 - Arrows that suggest movement ("→" on links) get a 2px nudge on hover, transform only.
 - Chevrons in selects and accordions: 12 to 16px, ink-2, rotate on open (180deg, 200ms).
 
-## 6. Install and use
+## 7. Install and use
 
-**React / Next.js (Phosphor)**
-```tsx
-import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react";        // client components
-// import { ArrowRightIcon } from "@phosphor-icons/react/ssr";            // server components
-<ArrowRightIcon size={16} weight="regular" aria-hidden />
-```
-Set defaults once with `<IconContext.Provider value={{ size: 20, weight: "regular" }}>`.
+Prefer inline SVG copied from the chosen set (no runtime, inherits `currentColor`, no font flash).
+In frameworks, use the set's own package and set the size and weight once, for example:
 
-**React (Hugeicons free)**
 ```tsx
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
-<HugeiconsIcon icon={ArrowRight01Icon} size={20} strokeWidth={1.5} aria-hidden />
+// React, any set with a component package
+<ArrowRightIcon size={16} strokeWidth={1.5} aria-hidden />   // name and props per the set's docs
 ```
 
-**Plain HTML**: inline the SVG (copy from the library's site or `@phosphor-icons/core/assets/<weight>/`)
-so it inherits `currentColor` and needs no runtime; or the web package:
-`<script src="https://unpkg.com/@phosphor-icons/web@2.1.2"></script>` then `<i class="ph ph-arrow-right"></i>`
-(weights: `ph-light`, `ph-bold`, `ph-fill`, `ph-duotone`, `ph-thin`). Inline SVG is preferred for
-production (no font flash).
+```html
+<!-- Plain HTML: inline the SVG; the stroke is set once on the svg -->
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M5 12h14M13 6l6 6-6 6"/>
+</svg>
+```
 
-**Material Symbols**: load only the axes and icons used:
-`https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&icon_names=home,search,settings&display=block`
-then `<span class="material-symbols-rounded" aria-hidden="true">home</span>`;
-selected state: `font-variation-settings: "FILL" 1`.
+Variable icon fonts (Material Symbols): load only the axes and icon names used
+(`&icon_names=home,search&display=block`); selected state `font-variation-settings: "FILL" 1`.
 
-## 7. Accessibility
+## 8. Accessibility
 
 - Decorative icons (next to a label): `aria-hidden="true"`.
 - Icon-only buttons: `aria-label` on the button naming the action ("Previous month", not "caret
@@ -109,8 +132,8 @@ selected state: `font-variation-settings: "FILL" 1`.
 - Status icons pair with text ("Paid", "Failed"), never colour or icon alone.
 - Icons inside links underline-free; the link text carries meaning.
 
-## 8. Brand and social logos
+## 9. Brand and social logos
 
-Use official press-kit SVGs or Simple Icons (CC0 SVG paths of brand logos; brand trademarks still
-apply: use logos only to link to the brand or show real integrations/customers). Monochrome in
-ink-2 for logo strips; full colour only in integration grids.
+Use official press-kit SVGs or Simple Icons (brand trademarks still apply: use logos only to link to
+the brand or show real integrations or customers). Monochrome in ink-2 for logo strips; full colour
+only in integration grids.

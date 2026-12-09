@@ -4,7 +4,7 @@
   Styles: warm glow, glass depth, fintech, playful.
 
   import { initTilt } from "./tilt.js";
-  const stop = initTilt(document.querySelector(".mk-browser"), { max: 6, zone: document.querySelector(".hero") });
+  const stop = initTilt(document.querySelector(".hero-shot"), { max: 6, zone: document.querySelector(".hero") });
 
   Options:
     max          max rotation in degrees            default 6

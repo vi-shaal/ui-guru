@@ -30,7 +30,7 @@ Animate the field slowly (30 to 60s loops of position) or with the pointer; neve
 
 ## Type
 - **Families: one sans or one serif, light weights, plus nothing.**
-- Free picks: **General Sans Light/Regular**, **Switzer Light**, **Satoshi Light**, **Instrument
+- Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **General Sans Light/Regular**, **Switzer Light**, **Satoshi Light**, **Instrument
   Sans**; serif option **Instrument Serif**, **Zodiak**. Wide display option: **Panchang**,
   **Unbounded** (sparingly).
 - Paid upgrades: PP Neue Montreal, ABC Favorit, GT America Extended.
@@ -52,6 +52,7 @@ Grainy gradients, textured shapes (bevelled glass objects, striped gradients), d
 Avatars rarely needed: DiceBear **Shapes** or **Rings** (CC0) in field colours.
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Minimal; Iconoir or Phosphor Thin/Light.
 
 ## Motion (intensity 3)

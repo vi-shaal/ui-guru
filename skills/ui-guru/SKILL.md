@@ -21,16 +21,18 @@ even where nobody looks, and motion that answers the hand. Never a template, nev
 
 `<skill>` below means this folder. Read files from it at the step that names them, not before.
 
-## Read first (only these five, then the rest when a step names them)
+## Read first (only these six, then the rest when a step names them)
 
 1. This file, to the end.
 2. `references/intake.md`: the Step 0 question and the brief.
-3. `references/direction.md`: the Direction Card and how to pick one of the 16 styles.
-4. The one style file you picked, from `references/styles/`.
-5. `references/checklist.md`: what Step 8 checks, so you build to it from the start.
+3. `references/taste.md`: how studios decide, and the measured type, colour, section and motion
+   values strong sites share.
+4. `references/direction.md`: the Direction Card and how to pick one of the 16 styles.
+5. The one style file you picked, from `references/styles/`.
+6. `references/checklist.md`: what Step 8 checks, so you build to it from the start.
 
 Everything else (components, hero, motion, mockups, component sheets, copy, placeholders) is
-read at the step that points to it. Do not load all 29 guides up front.
+read at the step that points to it. Do not load all 30 guides up front.
 
 **Coming back to a project?** If it has a `.ui-guru/` folder, read `decisions.md` (what the user has
 confirmed) and `map.md` (where things are) before searching or planning. A change to something already
@@ -88,18 +90,20 @@ libraries and install lines: `references/stacks.md`.
 
 Read `references/direction.md`, then `references/styles/index.md`, then the ONE style file you pick
 (`references/styles/<style>.md`). The style file is law for this page: its type, colour, radius,
-borders, surfaces, motion intensity, effects allowed and icon library. Different briefs get
-different styles; never default to the same look.
+borders, surfaces, motion intensity and effects allowed. Its font and icon names are candidates:
+choose the faces and the icon set for this project (`references/typography.md` section 1,
+`references/icons.md` section 3). Different briefs get different styles, fonts and icons; never
+default to the same look.
 
 Before building, show the user a Direction Card (6 to 10 lines, plain text):
 
 ```
 Direction: <style name> - <one sentence why it fits this audience and feeling>
-Type: <display font> / <text font> [/ <mono or accent>]  (paid upgrade: <font> if licensed)
+Type: <display font> / <text font> [/ <mono or accent>] - <why for this audience>  (paid upgrade: <font> if licensed)
 Colour: <ground>, <ink>, <one accent> - <light/dark>
 Shape: radius <n/n/n>, hairline borders <token>, shadows only on floating layers
 Motion: <intensity 1-5>, smooth scroll <on/off>, hero effect: <name>
-Icons: <library and weight>
+Icons: <set, stroke weight, line/solid rule> - <why>
 Screens: <list>
 Placeholders: <DiceBear style> avatars, <image placeholder kind>
 Attention: <main thing>; first looks <1st> > <2nd> > <3rd>
@@ -121,7 +125,7 @@ Rules for each layer:
 | Colour: OKLCH tokens, neutrals, accent, gradients, dark mode, contrast | `references/color.md` |
 | Grid, spacing, section rhythm, radius formula, optical alignment, borders, text overflow | `references/layout.md` |
 | The second look: re-scan colours, fonts, radius, layout, alignment, every screen | `references/refine.md` |
-| Icons: which library for the style, size, stroke, alignment | `references/icons.md` |
+| Icons: choosing a set for the project, how good sets are drawn, size, stroke, alignment | `references/icons.md` |
 | A trend the user names (neo-brutalism, liquid glass, dopamine...) as an accent on the style | `references/trends.md` |
 
 Two defaults in `foundation.css` to use on purpose: every list loses its bullets and indent unless it is inside `.prose` (`<ul class="rows" role="list">`), and
@@ -161,8 +165,8 @@ kept scroll position, two cues for a selected state, apart destructive actions, 
 placeholders, animated skeletons, loaders and progress from `assets/loaders.css` +
 `assets/progress.js` (preview `assets/loaders.html`), never a "Loading..." text). Real photos:
 `node <skill>/scripts/photos.mjs` (Unsplash, Pexels or Openverse, credited), in
-`references/placeholders.md` 2b. Icons are line icons from one set at one weight (Phosphor Regular
-or Light by default, `references/icons.md`), in soft tinted tiles where a card needs an anchor.
+`references/placeholders.md` 2b. Icons come from one set at one stroke weight, chosen for this project
+(`references/icons.md`): line at rest, solid when selected, in soft tinted tiles where a card needs an anchor.
 No 3D icon art, emoji art or clip-art objects unless the user asks for them by name.
 Brand stand-ins: when a mockup, ticket, notification or logo tile needs a company name, use the
 user's own product name and logo if they have one; otherwise invent one. Never a real third-party brand.
@@ -173,9 +177,9 @@ Showcase compositions (fanned card deck, cursor tags, photo flow, radial icon cl
 canvas, floating sidebar, tilted board cards, honest logo strip): `references/showcase-patterns.md`.
 Widget sheets, bento dashboards, app home screens and UI-kit showcases (soft cards, line icons in tinted tiles,
 DiceBear Glyphs avatars, Glass covers, count badges, big numbers, day pills, rings): `references/component-sheets.md`.
-Mockups when the page shows a product or the user asks for them: `references/mockups.md` and
-`<skill>/assets/mockups/`. For a product-shot look, use the studio frames (`mk-punch`, `mk-slim`,
-`mk-pro`, `mk-display`) inside a scene (`is-soft`, `is-studio`, `is-plinth`, `is-desk`). Controls that change state in place (morphs,
+Mockups when the page shows a product or the user asks for them: generate the device and the screen
+from scratch for this project with `references/mockups.md` (real proportions, the UI laid out at the
+device's resolution then scaled, one light source, a scene) and pass its zero-mistake checklist. Controls that change state in place (morphs,
 tabs, stacks, undo, tickers, growing lists, expanding cards, icon morphs, growing buttons, directional slides, AI and agent states): `references/interaction-patterns.md`
 with `<skill>/assets/interactions.css` + `interactions.js`. Phone app screens (gestures, sheets,
 streaks, success states): `references/mobile-motion.md` with `<skill>/assets/gestures.js`.
@@ -351,7 +355,7 @@ putting the eye on the one thing the product does.
 **Example 4.** User attaches a screenshot of a dark image-generator site: "Make mine look like this."
 Reference mode: navy ground lit from above, a light serif with an italic turn, a pill nav with a
 centre mark, a phone over a curved strip of photos. Photos via `photos.mjs "lake at dawn"` and
-friends, credited; the phone from `assets/mockups`. New name and copy; the report lists the one
+friends, credited; the phone drawn from `references/mockups.md`. New name and copy; the report lists the one
 relaxed rule (a soft glow ground the style file does not list).
 
 **Example 5.** After the build: "These pricing cards are too round." A rule: sharper, more precise. The

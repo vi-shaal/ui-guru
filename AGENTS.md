@@ -23,8 +23,8 @@ reference files only at the step that names them.
 ui-guru/
 ├── skills/ui-guru/          the skill (this is what gets installed)
 │   ├── SKILL.md             workflow and house rules
-│   ├── references/          29 guides + 16 style files
-│   ├── assets/              foundation CSS, motion, drag and drop, hero effects, device frames
+│   ├── references/          30 guides + 16 style files
+│   ├── assets/              foundation CSS, motion, drag and drop, hero effects
 │   └── scripts/             ui_lint, copy_lint, contrast, design_audit, layout_probe, project_map, attention_map, check, snap
 ├── examples/                pages built with the skill, plus "before" versions
 ├── assets/readme/           README images

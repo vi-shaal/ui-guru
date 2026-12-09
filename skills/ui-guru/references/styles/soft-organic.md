@@ -12,7 +12,7 @@ gentle photography, rounded but not bubbly, slow breathing motion. Dials C2 Co2 
 
 ## Type
 - **Families: one soft serif or humanist sans + one text sans.**
-- Free picks: **Fraunces** (soft, opsz + SOFT axes) or **Young Serif** or **Recia** / **Erode**
+- Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Fraunces** (soft, opsz + SOFT axes) or **Young Serif** or **Recia** / **Erode**
   (Fontshare) for display; **Figtree**, **Satoshi**, **General Sans**, **Albert Sans** for text.
 - Paid upgrades: Canela Text, GT Alpina, Recoleta, Brother 1816.
 - Display 48 to 72px, weight 400 to 500, tracking -0.02em, line height 1.05. Body 17px, 1.7.
@@ -39,6 +39,7 @@ a soft radial light + the subject noted. Avatars: DiceBear **Notionists** or **L
 sage/clay tones.
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Phosphor Light or Iconoir, rounded caps.
 
 ## Motion (intensity 2)

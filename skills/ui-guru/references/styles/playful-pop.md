@@ -14,7 +14,7 @@ over a card, solid colour fields, everything a little squishy. Dials C4 Co5 D2 M
 
 ## Type
 - **Families: one chunky display + one friendly text sans.**
-- Free picks (display): **Bricolage Grotesque** (heavy, wide optical size), **Cabinet Grotesk**
+- Free candidates (display; choose per project with `typography.md` section 1): **Bricolage Grotesque** (heavy, wide optical size), **Cabinet Grotesk**
   (Extrabold), **Chillax**, **Clash Grotesk**, **Pally**, **Chubbo**, **Fredoka**-style is too
   common: avoid. Text: **Satoshi**, **General Sans**, **Figtree**, **Nunito** (only here).
 - Paid upgrades: GT Maru, Cooper BT, PP Mori, GT Walsheim.
@@ -45,6 +45,7 @@ app screenshots in phones. Avatars: DiceBear **Glyphs** (CC BY: credit) by defau
 Smile** (CC BY) or **Croodles** (CC BY). Prefer CC0 **Thumbs**, **Notionists**, **Open Peeps**.
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Phosphor Bold or Fill (rounded joins), or Hugeicons Stroke Rounded at bold stroke.
 
 ## Motion (intensity 4)

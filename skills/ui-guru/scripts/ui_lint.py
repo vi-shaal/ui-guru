@@ -133,6 +133,7 @@ class Linter:
         self.has_motion = False
         self.has_reduced_motion = False
         self.icon_libs: dict[str, str] = {}
+        self.icon_strokes: dict[str, str] = {}
         self.uses_motion_lib = False
         self.has_js_reduced = False
         self.board_hint: tuple[str, int, str] | None = None
@@ -316,6 +317,10 @@ class Linter:
         if s.startswith("var(") or s in ("inherit", "initial", "unset") or s.startswith("$"):
             return
         first = s.split(",")[0].strip().strip("'\"").lower()
+        if first.startswith("choose-"):
+            self.add("ERROR", "font-unchosen", path, line, f"placeholder font `{first}` in `{where[:50]}`: choose fonts "
+                     "for this project (references/typography.md section 1)")
+            return
         if first in BANNED_FONTS:
             self.add("ERROR", "banned-font", path, line, f"brand font `{first}` in `{where[:50]}`: pick from references/typography.md")
 
@@ -432,6 +437,10 @@ class Linter:
                      r"\bdragDrop\s*\(|useDraggable|useSortable", text):
             self.has_drag = True
 
+        # stroke widths of inline 24-grid icons (one weight per site)
+        for sm in re.finditer(r"<svg\b([^>]*\bviewBox=[\"']0 0 24 24[\"'][^>]*)>(.*?)</svg>", text, re.S | re.I):
+            for wm in re.finditer(r"stroke-width\s*=\s*[\"']?([\d.]+)", sm.group(1) + sm.group(2)):
+                self.icon_strokes.setdefault(f"{float(wm.group(1)):g}", str(path))
         # icon libraries in use
         for lib, pat in ICON_LIBS.items():
             if re.search(pat, text):
@@ -484,10 +493,14 @@ class Linter:
         libs = sorted(self.icon_libs)
         if len(libs) > 1:
             self.add("ERROR", "icon-mix", root, 0, f"{len(libs)} icon libraries in use ({', '.join(libs)}): one per site")
+        if len(self.icon_strokes) > 1:
+            widths = sorted(self.icon_strokes, key=float)
+            self.add("WARN", "icon-stroke-mix", Path(self.icon_strokes[widths[-1]]), 0,
+                     f"inline 24-grid icons use {len(widths)} stroke widths ({', '.join(widths)}): one weight per site (references/icons.md section 1)")
         if "lucide" in libs and len(libs) == 1:
-            self.add("WARN", "icon-generic", Path(self.icon_libs["lucide"]), 0, "Lucide is the template default: prefer Phosphor or Hugeicons unless the project already standardised on it")
+            self.add("WARN", "icon-generic", Path(self.icon_libs["lucide"]), 0, "Lucide is the template default: choose a set for this project (references/icons.md section 3) unless the project already standardised on it")
         if "font-awesome" in libs:
-            self.add("WARN", "icon-generic", Path(self.icon_libs["font-awesome"]), 0, "Font Awesome free is generic: use Phosphor, Hugeicons, Iconoir or Tabler")
+            self.add("WARN", "icon-generic", Path(self.icon_libs["font-awesome"]), 0, "Font Awesome free is generic: choose a set for this project (references/icons.md section 2)")
         if self.board_hint and not self.has_drag:
             f, line, what = self.board_hint
             self.add("WARN", "drag-missing", Path(f), line,

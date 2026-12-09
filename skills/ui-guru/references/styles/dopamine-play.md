@@ -18,7 +18,7 @@ not childish; clean surfaces, no outlines or hard shadows (that is sticker-bold)
 
 ## Type
 - **Families: one rounded or soft display + one clear text sans.**
-- Free picks (display): **Nunito** at 800 to 900 (only in this style and playful-pop),
+- Free candidates (display; choose per project with `typography.md` section 1): **Nunito** at 800 to 900 (only in this style and playful-pop),
   **Baloo 2**, **Bricolage Grotesque** (heavy, narrow opsz), **Gabarito**. Text: **Figtree**,
   **Plus Jakarta Sans**, **DM Sans** at 15 to 17px.
 - Paid upgrades: GT Maru, Recoleta Alt, Söhne Breit for numbers.
@@ -55,6 +55,7 @@ Simple geometric illustrations in the list hues (CSS/SVG), no stock photos. Avat
 **Thumbs** or **Notionists** (CC0) in the list hues as backgrounds.
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Phosphor Bold or Fill, or Hugeicons Stroke Rounded at 2px. One library.
 
 ## Motion (intensity 4, playful temperament)

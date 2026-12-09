@@ -13,7 +13,7 @@ product speak. **Not for:** kids, nightlife, food that needs warmth.
 
 ## Type
 - **Families: one sans (+ one mono for small labels and code, optional).**
-- Free picks: **Switzer** (Fontshare), **Geist** + Geist Mono (Google), **Hanken Grotesk**,
+- Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Switzer** (Fontshare), **Geist** + Geist Mono (Google), **Hanken Grotesk**,
   **Schibsted Grotesk**, **General Sans** (Fontshare). Accent italic: **Instrument Serif** italic.
 - Paid upgrades: Söhne + Söhne Mono (Klim), Suisse Int'l (Swiss Typefaces), Neue Haas Unica,
   ABC Diatype (Dinamo), Founders Grotesk.
@@ -50,6 +50,7 @@ Avatars: DiceBear **Initials** (CC0) in the neutral palette or **Shape Grid** fo
 Image placeholders: flat `--ground-2` with a 1px line and an aspect-ratio box; skeleton shimmer.
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Phosphor (Regular, 1.5px look at 20px) or Iconoir. Sized to the cap height of adjacent text.
 
 ## Motion (intensity 2)

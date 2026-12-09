@@ -15,7 +15,7 @@ motion that is exact. Dials C3 Co2 D3 M3 O2.
 
 ## Type
 - **Families: one grotesk + tabular numbers (same family if it has `tnum`) + optional mono.**
-- Free picks: **Satoshi**, **General Sans**, **Switzer** (great `tnum`), **Geist**, **Onest**.
+- Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Satoshi**, **General Sans**, **Switzer** (great `tnum`), **Geist**, **Onest**.
   Italic accent: **Instrument Serif** italic or the sans light italic.
 - Paid upgrades: Aeonik, Söhne, GT America, ABC Whyte.
 - Display 56 to 72px weight 500 to 600, tracking -0.03em. Numbers: `font-variant-numeric:
@@ -46,6 +46,7 @@ Card and plan objects in CSS, charts (recharts, area charts with eased gradient 
 phone mockups. Avatars: DiceBear **Glass** or **Initials** (CC0).
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Phosphor Regular / Duotone, or Hugeicons Stroke Rounded.
 
 ## Motion (intensity 3)

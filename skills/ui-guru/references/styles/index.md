@@ -50,8 +50,11 @@ Dials: Contrast / Colour / Density / Motion / Ornament (1 to 5).
 
 ## What every style file contains
 
-Feel, signature moves, type (free picks + paid upgrades, sizes, tracking), colour tokens (OKLCH,
+Feel, signature moves, type (free candidates + paid upgrades, sizes, tracking), colour tokens (OKLCH,
 light and dark), shape (radius, borders, surfaces, shadows), layout and hero, imagery and
 placeholders, icons, motion (intensity, hero effect, scroll, Lenis), component notes, and don'ts.
 Values in a style file override the defaults in `typography.md`, `color.md`, `layout.md` and
 `motion.md`; anything a style file does not mention follows those defaults.
+Font and icon names in a style file are candidates that fit it, not fixed choices: pick the faces
+and the icon set for each project (`typography.md` section 1, `icons.md` section 3), and avoid
+repeating the last project's picks.

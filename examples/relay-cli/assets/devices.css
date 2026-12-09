@@ -1,9 +1,9 @@
 /* ==========================================================================
-   UI Guru mockups/devices.css
+   Device frames for this example (drawn for this project; the skill ships no device kit).
    Original CSS device frames. No device photos or vendor artwork.
    Every frame: hairline edge, a bezel, --shadow-float (it floats), and a .mk-screen slot that
    clips content with a concentric radius (inner = outer - bezel).
-   Rules and compositions: references/mockups.md. Preview: devices.html.
+   Rules and the zero-mistake checklist: references/mockups.md.
    ========================================================================== */
 
 .mk {

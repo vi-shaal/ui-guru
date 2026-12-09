@@ -14,7 +14,7 @@ that drift with the pointer, colour used like a stage light. Confident and fun. 
 
 ## Type
 - **Families: one display (often the only family) + optional mono.**
-- Free picks: **Clash Display**, **Cabinet Grotesk**, **Satoshi Black**, **Supreme**, **Panchang**,
+- Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Clash Display**, **Cabinet Grotesk**, **Satoshi Black**, **Supreme**, **Panchang**,
   **Unbounded**, **Syne** (extra bold), **Archivo** (variable width, Expanded), **Big Shoulders
   Display** (condensed), **Bricolage Grotesque**.
 - Paid upgrades: PP Mori, PP Formula (condensed), ABC Monument Grotesk, GT Flexa, Druk (Commercial
@@ -45,6 +45,7 @@ with `position: sticky`), big numbered showcases, a showcase grid of videos that
 kinetic type. Avatars: DiceBear **Disco** or **Shapes** (CC0).
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Phosphor Bold, or custom drawn brackets/arrows as SVG.
 
 ## Motion (intensity 5)

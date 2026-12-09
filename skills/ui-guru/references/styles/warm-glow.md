@@ -14,7 +14,7 @@ crisp white type, a product frame tilted in perspective catching the glow. Dials
 
 ## Type
 - **Families: one sans + one mono.**
-- Free picks: **Satoshi + Geist Mono**, **General Sans + JetBrains Mono**, **Bricolage Grotesque**
+- Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Satoshi + Geist Mono**, **General Sans + JetBrains Mono**, **Bricolage Grotesque**
   (optical sizes, characterful) **+ Fragment Mono**, **Onest + Martian Mono**.
 - Paid upgrades: Aeonik (CoType), PP Neue Montreal, GT Walsheim + GT America Mono.
 - Display 72 to 88px, weight 600, tracking -0.04em, line height 1.0, centred. Sub 18 to 20px,
@@ -48,6 +48,7 @@ Product UI and code. Avatars: DiceBear **Glass** (CC0) in warm hues, or **Disco*
 contexts. Image placeholders: ember-toned panels with a soft radial light.
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Phosphor Regular / Bold for small UI, or Hugeicons Stroke Rounded. Real brand marks for partners
 (press kit SVGs only).
 

@@ -25,10 +25,11 @@
   --warning: oklch(0.7 0.15 75);
   --focus: var(--accent);
 
-  /* Type (STYLE): families. See references/typography.md */
-  --font-display-stack: "Switzer", "Switzer Fallback", ui-sans-serif, sans-serif;
-  --font-text-stack: "Switzer", "Switzer Fallback", ui-sans-serif, sans-serif;
-  --font-mono-stack: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Type (STYLE): families. No house font: choose for each project (references/typography.md
+     section 1) and replace every "choose-..." name. ui_lint.py fails with font-unchosen until you do. */
+  --font-display-stack: "choose-display", ui-sans-serif, sans-serif;
+  --font-text-stack: "choose-text", ui-sans-serif, sans-serif;
+  --font-mono-stack: "choose-mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-display: var(--font-display-stack);
   --font-text: var(--font-text-stack);
   --font-mono: var(--font-mono-stack);

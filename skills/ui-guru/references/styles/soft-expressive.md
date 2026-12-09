@@ -14,7 +14,7 @@ Android-first products. **Not for:** luxury, editorial, developer infrastructure
 
 ## Type
 - **Families: one rounded-geometric or grotesk sans (+ optional display).**
-- Free picks: **Figtree**, **Onest**, **Plus Jakarta Sans**, **Satoshi**, **Pally**, **Gantari**
+- Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Figtree**, **Onest**, **Plus Jakarta Sans**, **Satoshi**, **Pally**, **Gantari**
   (skip Outfit: it is overused). Display: **Bricolage Grotesque** or **Cabinet Grotesk**.
 - Paid upgrades: GT Walsheim, Aeonik, Circular (Lineto).
 - Display 48 to 64px, weight 600, tracking -0.025em. Body 16px, 1.5. Labels 14px 500.
@@ -39,6 +39,7 @@ Widgets, real-looking app content, people photos in clip shapes. Avatars: DiceBe
 **Notionists** (CC0) inside flower or squircle clips.
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Material Symbols Rounded (Apache 2.0, variable FILL/wght/GRAD/opsz axes) fits this style best, or
 Phosphor Regular/Fill. Filled icon for the selected state, outline for unselected.
 

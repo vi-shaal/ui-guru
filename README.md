@@ -149,21 +149,6 @@ You can see two before and after examples in [Previews](#previews).
 
 <img src="assets/readme/app-sundial.webp" alt="Sundial: four screens of one to-do app" width="100%">
 
-### Mockups
-
-<table>
-  <tr>
-    <td width="33%"><img src="assets/readme/mock-laptop.webp" alt="Laptop mockup"></td>
-    <td width="33%"><img src="assets/readme/mock-tablet.webp" alt="Tablet mockup"></td>
-    <td width="33%"><img src="assets/readme/mock-phone.webp" alt="Phone mockup"></td>
-  </tr>
-  <tr>
-    <td width="33%"><img src="assets/readme/mock-desk.webp" alt="Desk scene mockup"></td>
-    <td width="33%"><img src="assets/readme/mock-display.webp" alt="Display mockup"></td>
-    <td width="33%"><img src="assets/readme/mock-lock.webp" alt="Phone lock screen mockup"></td>
-  </tr>
-</table>
-
 ## What you get
 
 ```
@@ -173,7 +158,7 @@ You can see two before and after examples in [Previews](#previews).
   04  EVERY SCREEN     Websites, dashboards, apps, AI chat and phone screens
   05  EVERY CASE       Empty, loading, error, very long text, small phones
   06  MOVEMENT         Smooth animation and drag and drop
-  07  STAND-INS        Avatars, photos with credit, phone and laptop mockups
+  07  STAND-INS        Avatars, photos with credit, realistic device mockups
   08  CHECKS           Finds design mistakes before you see them
   09  SECOND LOOK      Goes over every page again and improves it
   10  TIDY FILES       Puts each file in a sensible place

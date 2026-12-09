@@ -14,7 +14,7 @@ craft brands. **Not for:** dense dashboards, developer tools.
 
 ## Type
 - **Families: one serif display + one sans for text and UI (or the serif for text too).**
-- Free picks (display): **Instrument Serif** (Google), **Gambetta**, **Zodiak**, **Boska**,
+- Free candidates (display; choose per project with `typography.md` section 1): **Instrument Serif** (Google), **Gambetta**, **Zodiak**, **Boska**,
   **Sentient**, **Erode**, **Rowan** (Fontshare), **Fraunces** (soft, warm), **Newsreader**,
   **Gloock**, **Bodoni Moda** (high contrast). Text sans: **Switzer**, **General Sans**,
   **Satoshi**, **Hanken Grotesk**, **Mona Sans**. Serif text: **Newsreader**, **Literata**,
@@ -57,6 +57,7 @@ duotone noise + the subject named for the client in a code comment), never AI pe
 Avatars: DiceBear **Notionists** or **Lorelei** (CC0), in ink on paper.
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Few. Iconoir (stroke-width 1.25) or Phosphor Light; arrows drawn as a short line + head.
 
 ## Motion (intensity 3)

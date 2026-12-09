@@ -1,106 +1,151 @@
-# Mockups and device frames
+# Mockups: generate them from scratch, every time
 
-A mockup shows the product working, framed so the eye lands on the one thing it does. All frames are
-original CSS in `<skill>/assets/mockups/devices.css` (preview: `devices.html`). No device photos, no
-copyrighted device renders, no Apple marketing frames.
+The skill ships no device kit. When a page shows a product, or the user asks for a mockup, build the
+frame and the screen inside it fresh for this project in CSS and HTML (or SVG), following the
+proportions and the checklist below. A mockup should pass as a product photograph at a glance and
+survive a close look: wrong proportions, a misplaced camera, blurry text or UI that doesn't match
+the brand are the mistakes people spot at once.
 
-## 1. The frames
+No device photos, no copyrighted device renders, no manufacturer marketing frames, no logos on the
+hardware. The frames are original drawings with real-world proportions.
 
-| Class | Frame | Use |
+## 1. When to make one
+
+- The page sells software or an app: the product UI is the proof (`taste.md` section 5).
+- The user asks for a mockup, a device shot, a hero with the app, App Store screenshots, a case
+  study image.
+- Not when there is no product to show yet and the UI would be invented filler: use type, a
+  photograph or a diagram instead.
+
+## 2. The method
+
+1. **Pick the device the user's customers actually use** for this product: phone for consumer
+   apps, laptop or browser window for SaaS, desktop monitor for pro tools, tablet for reading and
+   drawing. One device per shot unless the story is "works everywhere".
+2. **Build the screen first, at the device's real CSS resolution** (section 3), with the site's own
+   fonts, colours, icon set and real-looking data from the customer's world. Then scale the whole
+   frame down with `transform: scale()` or container units, so text and spacing shrink together
+   like a real screenshot. Never lay out the UI at the shrunken size.
+3. **Draw the frame around it** from the proportions in section 3: outer radius, bezel, inner
+   radius = outer − bezel (concentric), camera or island, side keys on the correct sides.
+4. **Light it:** one light source for the whole section. A soft contact shadow under the device and
+   a wider ambient shadow, both falling the same way as every other floating element on the page.
+   An edge highlight (a 1px lighter line on the lit side, or a metal gradient on the rim) makes it
+   read as an object.
+5. **Place it in a scene** (section 4) and crop with intent.
+6. **Run the checklist** (section 6) in the browser at 1440 and 390 wide. Fix, then look again.
+
+## 3. Real proportions (CSS pixels)
+
+Use these numbers. They match current hardware closely enough to read as real without copying any
+one model.
+
+| Device | Screen (CSS px) | Body aspect | Outer radius | Bezel | Details |
+|---|---|---|---|---|---|
+| Phone, island | 393 × 852 | 9 : 19.5 | 13 to 15% of width (about 46 at 300 wide) | 3 to 3.5% of width (about 10) | pill island 30% of width, 26 tall at 300 wide, 11px from the top, centred; side keys: action + 2 volume on the left, 1 long power on the right |
+| Phone, punch-hole | 384 × 832 | 9 : 19.5 | 17% of width (about 52) | 3% (about 9) | 11px round camera centred, 11px from top; power + volume on the right |
+| Tablet | 1024 × 1366 (portrait) or 1180 × 820 | 4 : 3 or 1.52 : 1 slim | 30 to 40 | 14 to 16 | front camera centred on the long top edge in landscape, keys on the top edge |
+| Laptop | 1512 × 982 | lid 16 : 10 | lid 18, screen 6 | 12 sides, 20 bottom | camera notch or dot centred top; base 116% of lid width, 16 tall, finger notch 16% wide in the middle |
+| Desktop display | 1920 × 1080 or 2560 × 1440 | 16 : 9 | 10 to 14 | 10 to 14, uniform | neck and foot centred; foot 30% of screen width |
+| Browser window | page at 1440 × 900 | 16 : 10 | 12 | none | 40px bar: three neutral 10px dots (colour only in playful styles), an address pill 24 tall up to 360 wide, a 1px hairline under the bar |
+| App window | 1280 × 800 | 16 : 10 | 12 | none | 36px title bar, centred title, sidebar slot |
+| Watch | 205 × 251 | 0.82 : 1 | 34% of width | 6% | crown on the right, upper third |
+
+- The status bar on a phone screen is 54px tall (island phones) with the time on the left and
+  signal, wi-fi and battery on the right; the home indicator is a 134 × 5 pill, 8px above the
+  bottom edge.
+- A phone's content respects the safe areas: nothing important under the island or the indicator.
+- Text inside the screen reads at 11px or more *at the displayed size*; smaller text must be clearly
+  secondary or replaced by skeleton bars.
+
+## 4. Scenes and compositions
+
+A frame on a blank page reads as a diagram; a frame in a scene reads as a product.
+
+| Scene | Build | Pairs with |
 |---|---|---|
-| `.mk-browser` | browser window: top bar with three dots (neutral, not traffic-light colours unless the style is playful), an address pill, hairline border, radius 12 | web apps, landing pages |
-| `.mk-window` | desktop app window: title bar with centred title, sidebar slot | desktop software, editors |
-| `.mk-phone` | modern phone: radius 44, bezel 10px, a dynamic-island pill, screen radius concentric (34) | mobile apps |
-| `.mk-tablet` | tablet: radius 28, bezel 14px | tablet layouts, reading apps |
-| `.mk-laptop` | laptop: screen with bezel 12px + a base with a notch cut, perspective-ready | hero compositions |
-| `.mk-card` | floating card/panel with shadow (it floats) | UI fragments, widgets, notifications |
-| `.mk-terminal` | terminal window, mono, dark | CLIs, install steps |
-
-### Studio frames (product-shot realism)
-
-Add these modifiers when the mockup is the hero image itself and should read like a product photo:
-a metal edge drawn with a border gradient, thin bezels and small hardware details. They have no
-logos, so no real device is copied.
-
-| Class | Frame | Notes |
-|---|---|---|
-| `.mk-phone.mk-punch` | phone with a punch-hole camera, metal edge, side keys | radius 52, bezel 9 |
-| `.mk-tablet.mk-slim` | slim tablet, landscape 1.52:1 (`.mk-portrait` for upright) with top keys | radius 40, bezel 16 |
-| `.mk-laptop.mk-pro` | laptop: thin bezel, camera notch, dark base slightly wider than the lid | lid + base markup as `.mk-laptop` |
-| `.mk-display` | desktop monitor, 16:9, black border, silver neck and foot (`.mk-dark` for a dark stand) | `<div class="mk mk-display"><div class="mk-screen">…</div><div class="mk-stand"></div></div>` |
-| `.mk-keyboard` | plain keyboard (15 x 5 keys) for desk scenes | `--kb-w`, `--kb-bottom` place it |
-
-### Scenes (where the device sits)
-
-A frame on a blank page reads as a diagram. A frame in a scene reads as a product. Wrap the frame in
-`.mk-scene` and pick one setting:
-
-| Scene | What it draws | Pair with |
-|---|---|---|
-| `.is-soft` | flat studio grey | tablets, phones with bright screens |
-| `.is-studio` | white sweep with a floor glow; a soft reflection under any `.mk-stand` | displays, phones |
-| `.is-plinth` | the device standing on a concrete block (`<div class="mk-plinth is-ledge">` after the frame), hard light with a raking cast shadow and a contact shadow | laptops, a speaker, any object with a flat base |
-| `.is-desk` | wall, then a desk top from `--desk-at` down; add `.mk-keyboard` | desktop displays |
-
-Scene rules:
-- **One device per scene, large.** The device fills 60 to 80% of the scene's width. If it is small
-  in the middle of an empty field, it reads as a placeholder.
-- **Size in container units.** Give the scene `container-type: inline-size` and an aspect ratio
-  (4:3 or 16:10), then set `--mk-w` in `cqw` so the shot keeps its proportions at every width. A
-  phone's `.mk-screen` is its own container; set `container-type: normal` on it if its content
-  should size against the scene.
-- **Screen content is a poster, not a UI dump.** One big moment: a ticket, a number, a wordmark, a
-  lock screen over a photo. Large type, few elements, the brand colour once.
-- **Light agrees.** The plinth's shadow rakes from the left, so floating cards in the same section
-  cast to the right.
-- Studio scenes are images: mark them `aria-label` on the scene and `aria-hidden` on decorative
-  parts (keyboard, plinth).
-
-Each frame: a hairline edge, ground-coloured bezel (dark bezel on light pages for phones), a shadow
-because it floats (`--shadow-float` from foundation.css), and a `.mk-screen` slot that clips content
-with the concentric radius. The screen holds real HTML UI, or a screenshot `<img>` the client supplies.
-
-## 2. What goes inside
-
-- **Real UI built in HTML**, using the site's own type, colours and icons, filled with plausible,
-  specific sample data from the product's world (an invoicing app shows invoices with real-looking
-  client names for that market, amounts, statuses). Placeholder people get local DiceBear avatars.
-- Show one moment: the dashboard with one row highlighted, the editor mid-edit, the chart with a
-  tooltip open. A cursor (SVG arrow) or a selection rectangle can point at the action.
-- Crop with intent: show the part that matters at a readable size; let the rest fall off the frame
-  edge or fade (eased gradient to ground) rather than shrinking everything to fit.
-- Text inside mockups is at least 11px at the displayed size; if smaller, it is decoration and must
-  be clearly secondary (or replaced with skeleton bars).
-- Dark UI inside a light page (or the reverse) gives contrast; keep the brand accent consistent.
-
-## 3. Compositions
+| Soft studio | flat neutral grey field, soft shadow | phones and tablets with bright screens |
+| White sweep | white to light grey gradient floor, a faint reflection under stands | displays, phones |
+| Plinth | the device on a stone or concrete block, raking light, a hard cast shadow and a contact shadow | laptops, objects with a flat base |
+| Desk | wall, then desk top from a set height down, a plain keyboard | desktop displays |
+| Brand field | a saturated brand-colour section, the device floating, a 2 to 4 word headline above | App Store screenshots, marketing bands |
+| In the hand / on location | a licensed photograph with the screen composited in perspective | consumer apps; only with a real photo the client has rights to |
 
 | Composition | How |
 |---|---|
-| **Single framed screen** | browser frame, full container width, slight perspective (`rotateX(8deg)` settling to 0 on scroll, or tilt on pointer) |
-| **Laptop + phone** | laptop centred, phone overlapping its lower right edge at 30 to 35% of laptop width, both sharing one light direction |
-| **Cascade** | 3 screens offset diagonally (24 to 48px), back ones dimmed to 70% |
-| **Floating fragments** | the main screen plus 2 to 3 `.mk-card` fragments (a notification, a chart, a comment) floating outside its edges at different depths (pointer parallax allowed) |
-| **Phone row** | 3 to 5 phones in a row, the middle one raised 24px, showing a flow left to right |
-| **Flow board** | screens as thumbnails in a grid with hairline connectors and labels (multi-screen deliverables) |
-| **Isometric stack** | layers of UI separated in 3D (`rotateX(55deg) rotateZ(-45deg)` on a parent with `transform-style: preserve-3d`), for explaining architecture |
-| **Hand-off crop** | a very large crop of one part of the UI (a button group, a chart) at 200%, edge-to-edge |
+| Single framed screen | browser frame, full container width, slight perspective that settles flat on scroll |
+| Laptop + phone | phone overlapping the laptop's lower right edge at 30 to 35% of the laptop width |
+| Phone row | 3 to 5 phones showing a flow left to right, the middle one raised 24px |
+| Floating fragments | main screen plus 2 to 3 cards (a notification, a chart, a comment) outside its edges |
+| Cascade | 3 screens offset 24 to 48px diagonally, back ones at 70% |
+| Large crop | one part of the UI at 150 to 200%, bleeding off the edge |
+| Isometric stack | UI layers separated in 3D for architecture stories |
 
-## 4. Framing rules
+Scene rules: one device per scene, filling 60 to 80% of the scene width; size in container units
+(`container-type: inline-size` on the scene, widths in `cqw`) so the shot keeps its proportions at
+every width; perspective 1,600 to 2,400px with rotations under 12deg; decorative parts
+`aria-hidden`, the scene labelled with what the screen shows.
 
-- One light source: all floating shadows fall the same way (down, slightly right or straight down).
-- Perspective: `perspective: 1600px to 2400px` on the parent; rotations stay under 12deg so text
-  remains readable; the frame settles flat on hover or as it scrolls into place.
-- Background behind frames: the style's field (grain, glow, dot grid, tonal ground). Never a random
-  stock desk photo.
-- Leave breathing room: a frame never touches the section edge unless it bleeds off on purpose.
-- Mobile: swap the laptop+phone composition for the phone alone, or the browser frame cropped to the
-  important part; never shrink a desktop screenshot to 390px wide.
-- Mark sample data: a small note in the report that mockup data is illustrative.
+## 5. What goes on the screen
 
-## 5. Mockup motion
+- **One moment, not a UI dump:** the dashboard with one row highlighted, the editor mid-edit, the
+  chart with its tooltip open, the order confirmed. A cursor or a tap ring can point at the action.
+- **Real-looking data from the customer's world:** names, amounts, dates and statuses that fit the
+  market and the language. Placeholder people get local generated avatars (`placeholders.md`).
+- **The site's own system:** same fonts, colours, radius and icon set as the page around it.
+- Crop with intent: let the rest fall off the frame edge or fade to the ground rather than
+  shrinking everything to fit.
+- Dark UI on a light page (or the reverse) gives contrast; the accent stays the same.
+- Mark sample data as illustrative in the report.
 
-- Entrance: the frame rises 24px and fades in (700ms ease-out); fragments follow with 80ms stagger.
-- Living UI (motion 3+): one thing happens inside the screen on a loop (a row gets added, a cursor
-  clicks, a chart point updates) every 3 to 5s, paused off screen and under reduced motion.
-- Tilt toward pointer with `hero-effects/tilt.js` (max 6deg) for hero mockups only.
+## 6. Zero-mistake checklist (check every item in the browser)
+
+Frame
+- [ ] Aspect ratio and radius match section 3; inner radius = outer − bezel (no thick corners).
+- [ ] Camera, island or notch is centred and the right size; side keys are on the correct sides
+      and do not overlap the screen.
+- [ ] The rim has one edge highlight on the lit side; no hard black outline around the device.
+- [ ] No brand logo, no real model name on the hardware.
+
+Screen
+- [ ] The UI was laid out at the real resolution and scaled down; nothing is squashed or
+      stretched (check `aspect-ratio` of images inside).
+- [ ] Status bar, safe areas and home indicator are in place on phones; time reads a believable
+      value (09:41 is the convention).
+- [ ] All text is legible at the displayed size, or deliberately skeletal; no lorem ipsum, no
+      "John Doe", no broken characters.
+- [ ] Fonts, colours and icons match the page; one accent.
+- [ ] Content fits the screen with no overflow, no cut-off words, no scrollbar.
+
+Light and placement
+- [ ] Every shadow in the section falls the same way; a contact shadow sits under the device.
+- [ ] The device is large in its scene (60 to 80%) and never touches the section edge unless it
+      bleeds on purpose.
+- [ ] At 390 wide the shot is replaced by the phone alone or a crop; a desktop screenshot is never
+      shrunk to phone width.
+
+Motion (if any)
+- [ ] Entrance: rise 24px and fade, 700ms ease-out; fragments follow with an 80ms stagger.
+- [ ] Living UI changes one thing every 3 to 5s, pauses off screen and under reduced motion.
+- [ ] Pointer tilt at most 6deg, hero mockups only.
+
+## 7. Starting markup (adapt the numbers, never paste unchanged)
+
+```html
+<figure class="shot" aria-label="The booking screen with tomorrow's slots">
+  <div class="phone">
+    <div class="screen"><!-- the real UI, laid out at 393 × 852 then scaled --></div>
+  </div>
+</figure>
+```
+
+```css
+.shot   { container-type: inline-size; aspect-ratio: 4 / 3; display: grid; place-items: center; }
+.phone  { --w: 34cqw; --r: calc(var(--w) * .15); --b: calc(var(--w) * .033);
+          width: var(--w); aspect-ratio: 9 / 19.5; padding: var(--b); border-radius: var(--r);
+          background: oklch(0.16 0.004 260);
+          box-shadow: 0 1px 0 1px oklch(1 0 0 / .08) inset,           /* lit rim */
+                      0 2px 4px oklch(0 0 0 / .18),                    /* contact */
+                      0 30px 60px -20px oklch(0 0 0 / .35); }          /* ambient */
+.screen { height: 100%; border-radius: calc(var(--r) - var(--b)); overflow: hidden; position: relative; }
+```

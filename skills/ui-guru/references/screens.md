@@ -92,3 +92,33 @@ it needs one, add it to the shared tokens and use it everywhere it applies.
 - **Cookie notice:** a small bottom-left card with Accept and Settings, never a full-screen wall
   (unless law requires consent before any tracking, then equal-weight Accept/Reject).
 - **Maintenance / offline:** one screen with status and expected time.
+
+## 7. Mobile app screens (patterns from category leaders)
+
+Measured on leading learning, money, food, AI-chat and health apps. Use as the starting structure
+for mobile screens; the style comes from the project.
+
+- **One job per screen.** The primary object is the biggest thing on it: the balance, the amount
+  being sent, the score, the book cover, the question. Everything else is smaller and quieter.
+- **Primary action:** a full-width button pinned above the home indicator, 52 to 56px tall, radius
+  14 to 28 (or a pill), in the brand colour or ink. One per screen; the secondary is a text button.
+- **Root screens** get a large title (28 to 34px, bold); detail screens a small centred title with
+  a back chevron. Tab bar of 3 to 5 labelled items, line icons at rest and solid when selected.
+- **Lists:** 56 to 72px rows with a leading icon, avatar or thumbnail, a title and one meta line, and
+  a trailing value or chevron. Money values right-aligned with tabular figures, change in green or
+  red with a sign and a percentage.
+- **Cards:** 16 to 24px radius on 16 to 20px screen margins, 8pt rhythm, flat with a hairline or
+  a ground step; shadows only on sheets and floating bars.
+- **Horizontal carousels** for browse-heavy content (food, books, courses), each with a section
+  title and a "See all"; vertical lists for anything the user must compare.
+- **Input-first money screens:** the amount field is huge (40 to 56px), currency as a flag chip,
+  fees and arrival time listed line by line under it, a guarantee pill. Trust comes from plain
+  numbers, not decoration.
+- **Learning screens:** one card per question, a big interactive figure, a feedback bar that slides
+  up ("Correct" + points), streaks and progress dots; a mascot or character is welcome here.
+- **Chat screens:** user messages in a tinted bubble on the right, replies as plain text on the
+  left at full width, a pill composer at the bottom with attach, voice and send; minimal chrome.
+- **Health and media screens** go dark: near-black ground, a ring or dial for the headline score,
+  2-up metric tiles, cinematic thumbnails.
+- **Store screenshots:** a 2 to 4 word headline above the device on a brand-colour field, real UI
+  inside (`mockups.md`), one benefit per screenshot.

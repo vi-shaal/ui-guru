@@ -13,7 +13,7 @@ with one material colour, slow fades, photographs that breathe. Dials C4 Co1 D1 
 
 ## Type
 - **Families: one high-contrast serif + one wide or fine sans.**
-- Free picks (serif): **Bodoni Moda**, **Cormorant Garamond** (display only), **Gloock**, **Boska**,
+- Free candidates (serif; choose per project with `typography.md` section 1): **Bodoni Moda**, **Cormorant Garamond** (display only), **Gloock**, **Boska**,
   **Zodiak**, **Gambetta**. Sans: **Switzer Light**, **General Sans**, **Hanken Grotesk Light**,
   **Syne Regular** (wide), **Archivo Expanded**.
 - Paid upgrades: Canela, Ogg, GT Super, PP Editorial New, Saol, Neue Haas Grotesk Display.
@@ -40,6 +40,7 @@ Photography only; placeholder frames in white/night with a fine grain and the su
 client. Avatars rarely used; DiceBear **Initials** in serif style if needed.
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Almost none. Iconoir at stroke-width 1 or Phosphor Thin; arrows as long thin lines.
 
 ## Motion (intensity 2)

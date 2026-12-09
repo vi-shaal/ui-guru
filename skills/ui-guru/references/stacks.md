@@ -38,8 +38,8 @@ Folder tree: `project-structure.md` section 2.
 
 - Create (empty folder): `npx create-next-app@latest <name> --ts --tailwind --app --eslint`.
 - shadcn: `npx shadcn@latest init`, choose **Base UI** as the primitive library when asked (Radix is
-  fine if the project already uses it) and **Phosphor** or **Hugeicons** as the icon library if the
-  prompt offers it. Add parts with `npx shadcn@latest add button dialog select tabs sonner skeleton`.
+  fine if the project already uses it) and the icon set you chose for this project
+  (`icons.md` section 3) if the prompt offers it. Add parts with `npx shadcn@latest add button dialog select tabs sonner skeleton`.
 - Tokens: paste foundation.css and motion.css after the Tailwind import in `app/globals.css`
   (unlayered, so the kit's values win), then expose them to utilities:
 ```css
@@ -82,9 +82,9 @@ Transitions via the router's support or `document.startViewTransition`.
 ## 5. Vue / Nuxt, Svelte / SvelteKit, Astro
 
 - **Nuxt**: `@nuxt/fonts` for font loading, `lenis/nuxt` module, Motion for Vue (`motion-v`) or
-  plain CSS; shadcn-vue for components; Phosphor `@phosphor-icons/vue`, Iconoir `@iconoir/vue`.
-- **SvelteKit**: Svelte transitions (`fly`, `fade` with custom easing from the tokens), `phosphor-svelte`
-  or `@hugeicons/svelte`, shadcn-svelte, Lenis vanilla in `+layout.svelte` `onMount`.
+  plain CSS; shadcn-vue for components; the chosen icon set's Vue package.
+- **SvelteKit**: Svelte transitions (`fly`, `fade` with custom easing from the tokens), the chosen icon set's
+  Svelte package, shadcn-svelte, Lenis vanilla in `+layout.svelte` `onMount`.
 - **Astro**: static HTML per page plus islands only where interaction is needed; Lenis in a layout
   `<script>`; hero effects as plain modules; `<ClientRouter />` for view transitions (keep one Lenis
   instance across swaps); Astro's font API or Fontsource for fonts.

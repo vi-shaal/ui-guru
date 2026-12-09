@@ -128,7 +128,7 @@ Top or bottom (pick one per app), full width minus 16px margins, swipe to dismis
 
 ## 7. Phone mockups for previews
 
-Show app screens in `devices.css` phone frames (`.mk-phone`) side by side in flow order, each frame
+Show app screens in phone frames drawn from scratch with `mockups.md` (section 3 proportions) side by side in flow order, each frame
 interactive, with the screen name under it. Keep the same sample person, the same tasks and the same
 dates across every frame so they read as one story (`screens.md` section 5). Below 640px wide, show
 the screens without frames, one after another.

@@ -15,7 +15,7 @@ the hero, one quiet light source. Engineered, fast, serious. Dials C3 Co1 D3 M2 
 
 ## Type
 - **Families: one sans + one mono.**
-- Free picks: **Geist + Geist Mono** (Google), **Switzer + JetBrains Mono**, **Onest + Martian
+- Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Geist + Geist Mono** (Google), **Switzer + JetBrains Mono**, **Onest + Martian
   Mono**, **Hanken Grotesk + Fragment Mono**. Commit Mono and Departure Mono (OFL, GitHub) for
   character.
 - Paid upgrades: Söhne + Söhne Mono, ABC Diatype + Diatype Mono, Berkeley Mono (US Graphics) as mono.
@@ -54,6 +54,7 @@ Avatars: DiceBear **Glass** or **Rings** (CC0) tinted to the palette; initials f
 Images: `--ground-2` panels with a dot grid at 6% white; skeletons shimmer at 4% white.
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Phosphor Light/Regular at 16px or Hugeicons Stroke Rounded (free, MIT); icons in `--ink-2`,
 active in `--ink`.
 

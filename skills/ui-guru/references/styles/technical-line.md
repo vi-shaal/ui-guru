@@ -15,7 +15,7 @@ Dials C3 Co1 D3 M3 O3.
 
 ## Type
 - **Families: one grotesk + one mono (mono is visible here).**
-- Free picks: **Geist + Geist Mono**, **IBM Plex Sans + IBM Plex Mono**, **Switzer + Martian Mono**,
+- Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Geist + Geist Mono**, **IBM Plex Sans + IBM Plex Mono**, **Switzer + Martian Mono**,
   **Hanken Grotesk + JetBrains Mono**, **Space Grotesk is overused: avoid**.
 - Paid upgrades: Söhne + Söhne Mono, ABC Diatype Semi-Mono, GT America Mono, Berkeley Mono.
 - Display 40 to 56px (smaller than other styles: the drawing is the hero), weight 500,
@@ -41,6 +41,7 @@ SVG line drawings (draw your own with simple isometric math: x' = (x - y) cos30,
 canvas). Avatars: DiceBear **Identicon** or **Shape Grid** (CC0) in ink.
 
 ## Icons
+Candidates that fit this style; choose the set for this project with `icons.md` section 3.
 Phosphor Light or Iconoir; 1.5px strokes matching the drawings.
 
 ## Motion (intensity 3)
