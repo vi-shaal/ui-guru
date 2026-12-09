@@ -129,7 +129,7 @@ You can see two before and after examples in [Previews](#previews).
 
 ## Previews
 
-<img src="assets/readme/cover.webp" alt="Four builds: Relay developer tool, Atelier Noor studio site, Orrery app and Sundial mobile app" width="100%">
+<img src="assets/readme/cover.webp" alt="Six builds: Relay developer tool, Atelier Noor studio site, Orrery app, Sundial mobile app, Corvo AI product and Fernpay iOS app" width="100%">
 
 <img src="assets/readme/kit-market.gif" alt="Print market in motion: the chart switches from week to month, a heart pops, a bid rolls from $420 to $440, Follow turns to Following, an upload finishes and the sold card and earnings update" width="100%">
 

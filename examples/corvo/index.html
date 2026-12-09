@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corvo: ask your data anything, see the query behind every answer</title>
+<meta name="description" content="Corvo is an AI analyst that answers questions about your company data in plain words and shows the query it ran.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Fragment+Mono&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Corvo home">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7.5A8 8 0 1 0 19 16.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>
+      Corvo
+    </a>
+    <div class="links"><a href="#top">Product</a><a href="#top">Security</a><a href="#top">Pricing</a><a href="#top">Docs</a></div>
+    <a class="btn btn-light btn-sm" href="#top">Start free</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Ask your data anything.<span>It shows its work.</span></h1>
+      <p class="lead">Corvo reads your warehouse, billing and support tables, answers in plain words, and puts the exact query under every number so your analysts can check it.</p>
+      <div class="actions">
+        <a class="btn btn-light" href="#top">Connect a database</a>
+        <a class="btn btn-ghost" href="#top"><i class="ph-bold ph-play" aria-hidden="true"></i>Watch the demo · 2 min</a>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Example questions">
+      <span class="tab-thumb" aria-hidden="true"></span>
+      <button role="tab" aria-selected="true" data-i="0">Churn</button>
+      <button role="tab" aria-selected="false" data-i="1">Revenue</button>
+      <button role="tab" aria-selected="false" data-i="2">Support</button>
+    </div>
+
+    <div class="frame-zone">
+      <figure class="frame" aria-label="Corvo answering a question about customer churn">
+        <div class="win-bar" aria-hidden="true"><span></span><span></span><span></span><p>corvo · acme-analytics</p></div>
+        <div class="app">
+          <aside class="side">
+            <p class="side-title">Sources</p>
+            <ul class="sources">
+              <li><i class="ph-bold ph-database" aria-hidden="true"></i>warehouse.prod<span class="ok" aria-label="connected"></span></li>
+              <li><i class="ph-bold ph-receipt" aria-hidden="true"></i>billing<span class="ok" aria-label="connected"></span></li>
+              <li><i class="ph-bold ph-lifebuoy" aria-hidden="true"></i>support_tickets<span class="ok" aria-label="connected"></span></li>
+            </ul>
+            <p class="side-title">Recent</p>
+            <ul class="recent">
+              <li>Top plans by expansion</li><li>Refunds over $500</li><li>Trial to paid, by source</li>
+            </ul>
+          </aside>
+          <div class="thread">
+            <p class="ask" data-q>Why did churn go up in March?</p>
+            <div class="answer">
+              <p class="say" data-a>Churn rose to <b>4.1%</b> in March, up from 2.8% in February. Most of the rise, <b>71%</b>, came from Starter accounts that hit the 3-seat limit and cancelled within a week.</p>
+              <div class="chart" aria-hidden="true">
+                <div class="bars" data-bars></div>
+                <div class="axis" data-axis></div>
+              </div>
+              <details class="query" open>
+                <summary><i class="ph-bold ph-code" aria-hidden="true"></i>Query · 38 ms · 2 tables</summary>
+                <pre data-sql></pre>
+              </details>
+            </div>
+            <div class="composer">
+              <span>Ask a follow-up…</span>
+              <kbd>↵</kbd>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  import { initTilt } from "./assets/hero-effects/tilt.js";
+  initTilt(document.querySelector(".frame"), { max: 4 });
+
+  const demos = [
+    { q: "Why did churn go up in March?",
+      a: "Churn rose to <b>4.1%</b> in March, up from 2.8% in February. Most of the rise, <b>71%</b>, came from Starter accounts that hit the 3-seat limit and cancelled within a week.",
+      bars: [2.6, 2.9, 2.7, 2.8, 4.1, 3.2], labels: ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr"], hi: 4,
+      sql: "select date_trunc('month', cancelled_at) as month,\n       count(*) filter (where plan = 'starter'\n         and seats_used >= 3) * 1.0 / count(*) as share\nfrom billing.subscriptions\nwhere cancelled_at >= '2026-11-01'\ngroup by 1 order by 1;" },
+    { q: "Which plan grew revenue most this quarter?",
+      a: "Team grew most: <b>+$48.2k</b> in monthly revenue, 62% of all growth. Upgrades from Starter drove two thirds of it.",
+      bars: [18, 21, 24, 29, 33, 38], labels: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], hi: 5,
+      sql: "select plan, sum(mrr_delta) as growth\nfrom billing.mrr_movements\nwhere moved_at >= date_trunc('quarter', now())\ngroup by plan\norder by growth desc;" },
+    { q: "What are people contacting support about?",
+      a: "Seat limits lead with <b>31%</b> of tickets this month, then SSO setup at 18%. Seat-limit tickets close in 9 hours on average.",
+      bars: [31, 18, 14, 11, 9, 6], labels: ["Seats", "SSO", "Export", "Billing", "API", "Other"], hi: 0,
+      sql: "select topic, count(*) * 100.0 / sum(count(*)) over () as pct\nfrom support_tickets.tickets\nwhere created_at >= date_trunc('month', now())\ngroup by topic order by pct desc limit 6;" }
+  ];
+  const $ = s => document.querySelector(s);
+  function show(i) {
+    const d = demos[i], max = Math.max(...d.bars);
+    $("[data-q]").textContent = d.q;
+    $("[data-a]").innerHTML = d.a;
+    $("[data-sql]").textContent = d.sql;
+    $("[data-bars]").innerHTML = d.bars.map((v, j) => `<span class="${j === d.hi ? "hi" : ""}" style="--v:${(v / max).toFixed(3)}"></span>`).join("");
+    $("[data-axis]").innerHTML = d.labels.map(l => `<span>${l}</span>`).join("");
+    document.querySelectorAll("[role=tab]").forEach((t, j) => t.setAttribute("aria-selected", String(j === i)));
+    const sel = document.querySelector("[role=tab][aria-selected=true]"), bar = $(".tabs");
+    bar.style.setProperty("--x", sel.offsetLeft + "px"); bar.style.setProperty("--w", sel.offsetWidth + "px");
+  }
+  document.querySelectorAll("[role=tab]").forEach(t => t.addEventListener("click", () => show(+t.dataset.i)));
+  document.fonts.ready.then(() => show(0));
+  show(0);
+</script>
+</body>
+</html>

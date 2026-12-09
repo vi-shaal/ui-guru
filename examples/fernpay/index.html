@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernpay for iPhone: pay, split and save</title>
+<meta name="description" content="Fernpay is a payments app for iPhone: send money instantly, split bills and control your card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Pay, split and save. <em>Without the noise.</em></h1>
+    <p>Fernpay for iPhone: money that arrives in seconds, bills that split themselves, and a card you control from one screen.</p>
+    <a class="get" href="#top"><i class="ph-duotone ph-device-mobile" aria-hidden="true"></i>Get Fernpay for iPhone</a>
+  </header>
+
+  <div class="phones">
+    <!-- 1. Home -->
+    <figure class="phone side" aria-label="Fernpay home screen: balance, quick actions and recent activity">
+      <div class="screen">
+        <div class="status" aria-hidden="true"><span>09:41</span><span class="sb"><i class="ph-duotone ph-cell-signal-full"></i><i class="ph-duotone ph-wifi-high"></i><i class="ph-duotone ph-battery-full"></i></span></div>
+        <div class="island" aria-hidden="true"></div>
+        <div class="app">
+          <div class="app-top">
+            <span class="me" aria-hidden="true">LH</span>
+            <p class="hello">Morning, Leila</p>
+            <button class="round-icon" aria-label="Search"><i class="ph-duotone ph-magnifying-glass"></i></button>
+            <button class="round-icon" aria-label="Notifications"><i class="ph-duotone ph-bell"></i></button>
+          </div>
+
+          <section class="balance" aria-label="Balance">
+            <button class="acct">GBP · Main <i class="ph-duotone ph-caret-down" aria-hidden="true"></i></button>
+            <p class="amount"><span class="cur">£</span>12,480<span class="dec">.52</span></p>
+            <p class="delta"><i class="ph-duotone ph-arrow-up-right" aria-hidden="true"></i>+£3,250.00 this month</p>
+          </section>
+
+          <ul class="quick">
+            <li><button><span><i class="ph-duotone ph-plus"></i></span>Add</button></li>
+            <li><button><span><i class="ph-duotone ph-paper-plane-tilt"></i></span>Send</button></li>
+            <li><button><span><i class="ph-duotone ph-arrows-left-right"></i></span>Exchange</button></li>
+            <li><button><span><i class="ph-duotone ph-receipt"></i></span>Split</button></li>
+          </ul>
+
+          <section class="activity">
+            <div class="sec-head"><h2>Today</h2><a href="#top">See all</a></div>
+            <ul class="tx divided">
+              <li><span class="logo-tile t-a" aria-hidden="true"><i class="ph-duotone ph-coffee"></i></span><div><strong>Corner Bakery</strong><span>08:12 · Food</span></div><b class="neg">−£4.20</b></li>
+              <li><span class="logo-tile t-b" aria-hidden="true">SO</span><div><strong>Sam Okoro</strong><span>Dinner, split 2 ways</span></div><b class="pos">+£24.00</b></li>
+              <li><span class="logo-tile t-c" aria-hidden="true"><i class="ph-duotone ph-train"></i></span><div><strong>Train to Leeds</strong><span>07:31 · Travel</span></div><b class="neg">−£38.50</b></li>
+            </ul>
+          </section>
+        </div>
+        <nav class="tabbar" aria-label="App">
+          <a aria-current="page"><i class="ph-duotone ph-house"></i>Home</a>
+          <a><i class="ph-duotone ph-credit-card"></i>Cards</a>
+          <a><i class="ph-duotone ph-arrows-down-up"></i>Payments</a>
+          <a><i class="ph-duotone ph-piggy-bank"></i>Pots</a>
+        </nav>
+        <span class="home-ind" aria-hidden="true"></span>
+      </div>
+    </figure>
+
+    <!-- 2. Send -->
+    <figure class="phone mid" aria-label="Fernpay send screen: sending 24 pounds to Sam Okoro">
+      <div class="screen">
+        <div class="status" aria-hidden="true"><span>09:41</span><span class="sb"><i class="ph-duotone ph-cell-signal-full"></i><i class="ph-duotone ph-wifi-high"></i><i class="ph-duotone ph-battery-full"></i></span></div>
+        <div class="island" aria-hidden="true"></div>
+        <div class="app">
+          <div class="nav-bar"><button class="round-icon" aria-label="Back"><i class="ph-duotone ph-caret-left"></i></button><p>Send</p><span class="spacer"></span></div>
+          <div class="payee">
+            <span class="me big t-b" aria-hidden="true">SO</span>
+            <p><strong>Sam Okoro</strong><span>@samokoro · on Fernpay</span></p>
+          </div>
+          <p class="send-amount"><span class="cur">£</span>24<span class="dec">.00</span><span class="caret" aria-hidden="true"></span></p>
+          <p class="from">From GBP · Main · £12,480.52</p>
+          <button class="note-chip"><i class="ph-duotone ph-note-pencil" aria-hidden="true"></i>Dinner at Nonna’s</button>
+          <div class="keypad" aria-hidden="true">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>.</span><span>0</span><span><i class="ph-duotone ph-backspace"></i></span>
+          </div>
+          <div class="send-foot">
+            <p class="eta"><span class="ld-breathe" aria-hidden="true"></span>Arrives in seconds · No fee</p>
+            <button class="primary">Send £24.00</button>
+          </div>
+        </div>
+        <span class="home-ind" aria-hidden="true"></span>
+      </div>
+    </figure>
+
+    <!-- 3. Card -->
+    <figure class="phone side" aria-label="Fernpay card screen: the card with freeze, online payments and a monthly limit">
+      <div class="screen">
+        <div class="status" aria-hidden="true"><span>09:41</span><span class="sb"><i class="ph-duotone ph-cell-signal-full"></i><i class="ph-duotone ph-wifi-high"></i><i class="ph-duotone ph-battery-full"></i></span></div>
+        <div class="island" aria-hidden="true"></div>
+        <div class="app">
+          <div class="nav-bar"><span class="spacer"></span><p>Cards</p><button class="round-icon" aria-label="Add card"><i class="ph-duotone ph-plus"></i></button></div>
+          <div class="card-obj" aria-label="Fernpay debit card ending 4021">
+            <span class="wordmark">fernpay</span>
+            <span class="chip" aria-hidden="true"></span>
+            <span class="pan">•••• 4021</span>
+            <span class="kind">Debit</span>
+          </div>
+          <ul class="card-actions">
+            <li><button><span><i class="ph-duotone ph-eye"></i></span>Details</button></li>
+            <li><button><span><i class="ph-duotone ph-password"></i></span>PIN</button></li>
+            <li><button><span><i class="ph-duotone ph-device-mobile"></i></span>Wallet</button></li>
+          </ul>
+          <ul class="controls divided">
+            <li><i class="ph-duotone ph-snowflake" aria-hidden="true"></i><div><strong>Freeze card</strong><span>Blocks every payment until you unfreeze</span></div><span class="switch" role="switch" aria-checked="false" aria-label="Freeze card"></span></li>
+            <li><i class="ph-duotone ph-globe" aria-hidden="true"></i><div><strong>Online payments</strong><span>Shops on the web and in apps</span></div><span class="switch on" role="switch" aria-checked="true" aria-label="Online payments"></span></li>
+            <li class="limit"><i class="ph-duotone ph-gauge" aria-hidden="true"></i><div><strong>Monthly limit</strong><span><b>£612</b> of £1,500 spent</span><span class="meter" style="--p:.41"></span></div></li>
+          </ul>
+        </div>
+        <nav class="tabbar" aria-label="App">
+          <a><i class="ph-duotone ph-house"></i>Home</a>
+          <a aria-current="page"><i class="ph-duotone ph-credit-card"></i>Cards</a>
+          <a><i class="ph-duotone ph-arrows-down-up"></i>Payments</a>
+          <a><i class="ph-duotone ph-piggy-bank"></i>Pots</a>
+        </nav>
+        <span class="home-ind" aria-hidden="true"></span>
+      </div>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

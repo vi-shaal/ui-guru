@@ -15,6 +15,8 @@
     nothing (`components.md` §18, `.scroll-y`). `ui_lint.py`: `scrollbar-shift`.
   - Live or waiting status pills get a breathing dot: `.ld-breathe` and `.pill-live` in `loaders.css`.
   - Atelier Noor, Neap, Pocket Garden, Relay and Quarry fixed to match.
+- Two new examples in the Previews grid: Corvo (AI product hero, Warm Glow) and Fernpay (iOS payments
+  app, Fintech Premium, three iPhone screens).
 - Taste: new `references/taste.md` (30 guides now). How studios decide (the visitor, the one belief, the proof,
   the one idea), then the type, colour, section-flow, imagery, motion and copy values measured on award-level
   studio and product sites, and a taste checklist. Read before choosing a direction.
