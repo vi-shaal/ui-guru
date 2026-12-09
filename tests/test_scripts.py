@@ -532,6 +532,19 @@ class AttentionMap(Tmp):
         self.assertNotIn("Hidden words", [i["text"] for i in r["items"]])
         self.assertTrue((self.dir / "att" / "a-1440.jpg").read_bytes().startswith(b"\xff\xd8"))
 
+    def test_display_headline_is_not_outranked_by_small_colour_blocks(self) -> None:
+        block = '<div role="img" aria-label="%s" style="width:110px;height:140px;background:%s;margin-left:%dpx"></div>'
+        (self.dir / "h.html").write_text(
+            '<!doctype html><html lang="en"><head><style>body{margin:0;font:16px/1.5 serif;background:#fff;color:#111}'
+            'main{padding:24px}h1{font-size:56px;font-weight:400;line-height:1;margin:0 0 24px}</style></head><body><main>'
+            '<h1>Clay, thrown slowly, by hand.</h1><div style="display:flex">' + block % ("Red", "#d03020", 150)
+            + block % ("Green", "#007a45", 24) + '</div></main></body></html>', encoding="utf-8")
+        p = run("attention_map.py", "h.html", "--widths", "390", "--json", "--out", "att", cwd=self.dir)
+        if "no Chrome" in p.stdout:
+            self.skipTest("no browser")
+        r = json.loads(p.stdout)[0]
+        self.assertIn("H1", [r["items"][i]["tag"] for i in r["looks"][:2]], p.stdout)
+
     def test_stronger_higher_and_lower_versions_rank_as_expected(self) -> None:
         pages = [self.page("a.html"), self.page("pale.html", go="background:#f4f4f4;color:#999"),
                  self.page("low.html", go="background:#c22a10;color:#fff;margin-top:420px")]

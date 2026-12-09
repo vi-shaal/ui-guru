@@ -134,7 +134,7 @@ You can see two before and after examples in [Previews](#previews).
 <img src="assets/readme/kit-market.gif" alt="Print market in motion: the chart switches from week to month, a heart pops, a bid rolls from $420 to $440, Follow turns to Following, an upload finishes and the sold card and earnings update" width="100%">
 
 <img src="assets/readme/attention-tessera.webp" alt="Tessera heatmaps: before, the Make the board button is not in the first five looks on desktop; after, it is the fourth look on desktop and the first on a phone" width="100%">
-<img src="assets/readme/attention-atelier.webp" alt="Atelier Noor phone heatmaps: before, no main button on the first screen; after, Find a class is the first look" width="100%">
+<img src="assets/readme/attention-atelier.webp" alt="Atelier Noor phone heatmaps: before, no main button on the first screen; after, the title is the first look and Find a class the second" width="100%">
 
 ### Apps and multi-screen flows
 

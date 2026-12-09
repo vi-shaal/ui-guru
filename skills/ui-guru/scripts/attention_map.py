@@ -230,6 +230,8 @@ function score(img, data) {
       const clear = Math.min(1, ink(r0) / 0.6);
       k = 0.34 * Math.min(2, Math.max(0.6, (it.size / 16) ** 0.4)) * clear;  // area already grows with size
       if (it.kind === 'heading') k *= 1.25;
+      // a display headline is seen as a shape, not only read: from 32px up its weight keeps growing, past a picture's
+      if (it.kind === 'heading') k *= Math.min(1.8, Math.max(1, (it.size / 32) ** 0.8));
       if (it.filled || it.kind === 'field') {
         const p = 16, a = mean(r0), b = mean([Math.max(0, r0[0] - p), Math.max(0, r0[1] - p), Math.min(w, r0[2] + p), Math.min(h, r0[3] + p)]);
         const grow = ((r0[2] - r0[0] + 2 * p) * (r0[3] - r0[1] + 2 * p)) / Math.max(1, (r0[2] - r0[0]) * (r0[3] - r0[1]));

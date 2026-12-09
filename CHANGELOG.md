@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- First looks: large headlines now count for more, so small colour blocks no longer outrank them.
 - First looks: new `references/attention.md` (28 guides now). Every screen gets one main thing and a planned order
   of first looks. After the refine pass the agent estimates where attention goes, changes one thing, measures
   again and keeps only what helped at 1440 and 390. Existing sites are measured before anything is touched.
