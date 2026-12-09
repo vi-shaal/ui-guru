@@ -11,6 +11,14 @@ pass, fixed, or open (with a reason for the report).
       and colours chosen for this project with a reason each, real thing in the first screen).
 - [ ] Every device mockup passes the zero-mistake checklist in `mockups.md` section 6.
 
+## Rows, controls and dividers
+- [ ] Dividers only between items: no line above the first row or below the last (`layout.md` §4).
+- [ ] Every boxed item in a header or toolbar row has the same height (`layout.md` §6b).
+- [ ] Select chevrons sit as far from the right edge as the text from the left (`components.md` §4).
+- [ ] Keycaps share one height and line up in columns down a shortcut list (`components.md` §15).
+- [ ] Switching tabs in a dialog or panel moves nothing sideways and does not resize it (`components.md` §18).
+- [ ] Live or waiting states show a breathing dot; finished states are still (`components.md` §11).
+
 ## Attention (`attention.md`)
 - [ ] Every screen has one main thing, marked `data-attention="main"`, and a planned order of first looks.
 - [ ] At most one signature pattern per page (`signature-patterns.md`), same content by keyboard, touch and reduced motion.

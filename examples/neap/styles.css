@@ -74,8 +74,8 @@ html { scrollbar-gutter: auto; }
 .parts { border-block: var(--hair) solid var(--line); background: var(--plate); padding-block: clamp(64px, 7vw, 112px); }
 .parts-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 112px); align-items: center; }
 .parts h2 { max-width: 12em; }
-.rows { margin-top: 40px; border-top: var(--hair) solid var(--line-strong); }
-.row { border-bottom: var(--hair) solid var(--line-strong); }
+.rows { margin-top: 40px; }
+.row + .row { border-top: var(--hair) solid var(--line-strong); }
 .row h3 { font-size: 1.25rem; line-height: 1.2; }
 .row button { display: grid; grid-template-columns: minmax(0, 1fr) auto 14px; gap: 18px; align-items: center; width: 100%; min-height: 64px; text-align: left; font-weight: 500; }
 .row button:active { transform: none; }

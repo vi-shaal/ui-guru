@@ -12,6 +12,7 @@
    - You don't, and it takes over ~1s          -> .progress without a value (indeterminate)
    - A route or page is changing               -> .topbar (progress.js createTopBar)
    - A live process (deploying, recording)     -> .ld-live
+   - A live or waiting status in a pill        -> .ld-breathe (listening, "Press a key", ends soon)
    - An AI answer is being written             -> .ld-thinking
    Never a full-page spinner, never "Loading..." on its own.
    ========================================================================== */
@@ -92,6 +93,46 @@
 @keyframes ld-ripple {
   from { scale: 1; opacity: 0.8; }
   to { scale: 2.6; opacity: 0; }
+}
+
+/* ---------- Breathing dot: live or waiting status inside a pill or badge ----------
+   <span class="pill-live"><span class="ld-breathe" style="--ld-fill: var(--accent)"></span> Press a key</span>
+   A soft halo swells and settles; the dot itself stays put. Still under reduced motion. */
+.ld-breathe {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  inline-size: 6px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ld-fill, var(--accent));
+  vertical-align: middle;
+}
+.ld-breathe::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: var(--ld-fill, var(--accent));
+  opacity: 0.18;
+  animation: ld-breathe-halo 2.4s var(--ease-breathe, ease-in-out) infinite;
+}
+@keyframes ld-breathe-halo {
+  0%, 100% { scale: 0.7; opacity: 0.12; }
+  50% { scale: 1.25; opacity: 0.32; }
+}
+.pill-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  block-size: var(--control-h-sm, 24px);
+  padding-inline: 10px;
+  border-radius: var(--r-pill, 999px);
+  border: 1px solid color-mix(in oklch, var(--ld-fill, var(--accent)) 35%, transparent);
+  background: color-mix(in oklch, var(--ld-fill, var(--accent)) 10%, transparent);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 /* ---------- Busy button: the spinner takes the icon's place, the width never changes ----------
@@ -262,6 +303,7 @@
   :root .ld-ring { background: conic-gradient(currentColor 0 30%, #0000 0); }
   :root .progress:not([aria-valuenow])::before { translate: none; scale: 1; opacity: 0.5; }
   :root .ld-dots > i, :root .ld-live::after { animation: none !important; opacity: 0.6; }
+  :root .ld-breathe::after { animation: none !important; scale: 1; opacity: 0.22; }
   .img-load img { filter: none; scale: 1; }
 }
 @keyframes ld-steady { 50% { opacity: 0.35; } }

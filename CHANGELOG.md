@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Six detail rules from real use, each with a check:
+  - Dividers go between items only: no line above the first row or below the last (`layout.md` §4,
+    `.divided` in `foundation.css`). `layout_probe.py`: `edge-divider`.
+  - One height per row: every boxed item in a header or toolbar row shares `--control-h`, icon buttons square
+    (`layout.md` §6b). `layout_probe.py`: `row-heights`.
+  - Select chevrons sit as far from the right edge as the text from the left (`components.md` §4).
+    `ui_lint.py`: `select-arrow`.
+  - Keycaps share one height and line up in columns down a shortcut list (`components.md` §15, `kbd` in
+    `foundation.css`). `layout_probe.py`: `kbd-align`.
+  - Inner scroll areas reserve their scrollbar and tabbed panels keep one height, so switching tabs moves
+    nothing (`components.md` §18, `.scroll-y`). `ui_lint.py`: `scrollbar-shift`.
+  - Live or waiting status pills get a breathing dot: `.ld-breathe` and `.pill-live` in `loaders.css`.
+  - Atelier Noor, Neap, Pocket Garden, Relay and Quarry fixed to match.
 - Taste: new `references/taste.md` (30 guides now). How studios decide (the visitor, the one belief, the proof,
   the one idea), then the type, colour, section-flow, imagery, motion and copy values measured on award-level
   studio and product sites, and a taste checklist. Read before choosing a direction.

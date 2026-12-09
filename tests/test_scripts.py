@@ -182,6 +182,21 @@ class UiLint(Tmp):
         f.write_text('<html lang="en"><body>' + icon.format(w="1.5") + icon.format(w="2") + '</body></html>', encoding="utf-8")
         self.assertIn("icon-stroke-mix", run("ui_lint.py", str(f)).stdout)
 
+    def test_flags_select_with_browser_arrow(self) -> None:
+        f = self.dir / "sel.css"
+        f.write_text("select { padding: 0 12px; border: 1px solid var(--line); }", encoding="utf-8")
+        self.assertIn("select-arrow", run("ui_lint.py", str(f)).stdout)
+        f.write_text("select { padding: 0 36px 0 12px; border: 1px solid var(--line); appearance: none; } "
+                     ".select li { padding: 8px; }", encoding="utf-8")
+        self.assertNotIn("select-arrow", run("ui_lint.py", str(f)).stdout)
+
+    def test_flags_scroll_area_without_gutter(self) -> None:
+        f = self.dir / "scroll.css"
+        f.write_text(".panel { max-height: 480px; overflow: auto; }", encoding="utf-8")
+        self.assertIn("scrollbar-shift", run("ui_lint.py", str(f)).stdout)
+        f.write_text(".panel { overflow-y: auto; scrollbar-gutter: stable; } .rail { overflow-x: auto; }", encoding="utf-8")
+        self.assertNotIn("scrollbar-shift", run("ui_lint.py", str(f)).stdout)
+
     def test_shipped_examples_pass(self) -> None:
         for demo in ("mellow", "switchyard", "tessera", "components"):
             with self.subTest(demo=demo):
@@ -391,6 +406,35 @@ class LayoutProbe(Tmp):
     def test_nav_heading_at_display_size_warns(self) -> None:
         p = self.probe("leak.html", '<aside><h2>On this page</h2></aside>', "aside h2{font-size:44px}", widths="1440")
         self.assertIn("heading-leak", p.stdout)
+
+    def test_divider_at_the_ends_of_a_list_warns(self) -> None:
+        rows = "".join(f"<div class='r'>Row {i}</div>" for i in range(3))
+        bad = self.probe("ends.html", f"<div class='l'>{rows}</div>", ".r{padding:12px 0;border-top:1px solid #ccc}", widths="1440")
+        self.assertIn("edge-divider", bad.stdout)
+        frame = self.probe("frame.html", f"<div class='l'>{rows}</div>",
+                           ".l{border-top:1px solid #ccc}.r{padding:12px 0}.r+.r{border-top:1px solid #ccc}", widths="1440")
+        self.assertIn("edge-divider", frame.stdout)
+        good = self.probe("between.html", f"<div class='l'>{rows}</div>", ".r{padding:12px 0}.r+.r{border-top:1px solid #ccc}", widths="1440")
+        self.assertNotIn("edge-divider", good.stdout)
+
+    def test_mixed_heights_in_a_header_row_warn(self) -> None:
+        body = "<header><b>Shelf</b><span class='c'>Shared</span><button class='b'>Layout</button><button class='p'>New</button></header>"
+        css = "header{display:flex;align-items:center;gap:8px;height:56px}.c{background:#eee;padding:0 8px}button{border:1px solid #999;background:#fff}"
+        bad = self.probe("bar.html", body, css + ".c{height:22px}.b{height:32px}.p{height:36px}", widths="1440")
+        self.assertIn("row-heights", bad.stdout)
+        good = self.probe("bar2.html", body, css + ".c,.b,.p{height:32px;box-sizing:border-box;display:inline-flex;align-items:center}", widths="1440")
+        self.assertNotIn("row-heights", good.stdout)
+
+    def test_shortcut_keys_out_of_line_warn(self) -> None:
+        keys = [",", "K", "1–9"]
+        bad = "".join(f"<div class='r'><span>Action</span><span><kbd>Alt</kbd> <kbd>{k}</kbd></span></div>" for k in keys)
+        p = self.probe("kbd.html", f"<div class='l'>{bad}</div>", ".l{width:400px}.r{display:flex;justify-content:space-between}", widths="1440")
+        self.assertIn("kbd-align", p.stdout)
+        good = "".join(f"<div class='r'><span>Action</span><kbd>Alt</kbd><kbd>{k}</kbd></div>" for k in keys)
+        p = self.probe("kbd2.html", f"<div class='l'>{good}</div>",
+                       ".l{width:400px;display:grid;grid-template-columns:1fr auto auto;gap:4px}.r{display:contents}"
+                       "kbd{justify-self:start;height:20px;min-width:20px;box-sizing:border-box}", widths="1440")
+        self.assertNotIn("kbd-align", p.stdout)
 
     def test_check_runs_the_probe(self) -> None:
         (self.dir / "wide.html").write_text(

@@ -193,9 +193,9 @@ code { font-family: var(--font-mono); font-size: 0.875em; color: var(--ink); }
 .col h3 { margin-bottom: 8px; }
 .col p { font-size: 0.9375rem; }
 @media (max-width: 860px) {
-  .cols { grid-template-columns: 1fr; border-bottom: 0; }
-  .col { padding: 28px 0; border-bottom: 1px solid var(--line); }
-  .col + .col { border-left: 0; }
+  .cols { grid-template-columns: 1fr; border-block: 0; }
+  .col { padding: 28px 0; }
+  .col + .col { border-left: 0; border-top: 1px solid var(--line); }
 }
 
 /* Dashboard panel */
@@ -230,8 +230,8 @@ code { font-family: var(--font-mono); font-size: 0.875em; color: var(--ink); }
 .table .sk { display: block; }
 
 /* Changelog */
-.log { border-top: 1px solid var(--line); }
-.log-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 140px; gap: 24px; align-items: baseline; padding-block: 28px; border-bottom: 1px solid var(--line); }
+.log-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 140px; gap: 24px; align-items: baseline; padding-block: 28px; }
+.log-row + .log-row { border-top: 1px solid var(--line); }
 .log-date { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-3); }
 .log-row h3 { margin-bottom: 6px; }
 .log-row p { font-size: 0.9375rem; max-width: 60ch; }

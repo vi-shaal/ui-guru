@@ -223,8 +223,7 @@ h3 { font-size: 1.5rem; font-weight: 750; letter-spacing: -0.02em; line-height: 
 @media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
 
 .faq-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
-.faq { border-top: 2px solid var(--ink); }
-.faq details { border-bottom: 2px solid var(--ink); }
+.faq details + details { border-top: 2px solid var(--ink); }
 .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; cursor: pointer; list-style: none; font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; letter-spacing: -0.02em; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary i { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--ink); font-size: 16px; transition: rotate var(--d-spring-ui) var(--ease-spring-ui), background-color var(--d-fast) var(--ease-out); }

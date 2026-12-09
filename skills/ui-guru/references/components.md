@@ -156,8 +156,12 @@ Rules for every icon button:
 ## 4. Select, combobox, menus
 
 - **Native select** for simple forms (best on mobile): style the closed control like an input,
-  `appearance: none`, a chevron icon at the right (12 to 16px, ink-2, from the page's icon library),
-  padding-right 36px. Where supported, enable the customizable select (`appearance: base-select`)
+  `appearance: none`, a chevron icon at the right (12 to 16px, ink-2, from the page's icon library).
+  **The chevron sits as far from the right edge as the text sits from the left edge**: with
+  `padding-inline: 12px`, the chevron's right side is 12px from the edge (`background-position:
+  right 12px center`, or an icon at `inset-inline-end: 12px`), vertically centred, and
+  padding-right = text padding + chevron + gap (12 + 16 + 8 = 36px). Never leave the browser's own
+  arrow, whose inset differs per browser. `ui_lint.py`: `select-arrow`. Where supported, enable the customizable select (`appearance: base-select`)
   so the popup takes the page's styles.
 - **Custom select / listbox** (shadcn Select on Base UI or Radix) when you need icons, groups or
   descriptions: trigger like an input, popup aligned to the trigger, min width = trigger width.
@@ -262,6 +266,11 @@ Rules for every icon button:
 
 ## 11. Badges, tags, avatars
 
+- **Live status gets a breathing dot.** A pill or badge that shows something happening now or
+  waiting on the user (listening, recording, "Press a key", an agent working, an offer ending
+  soon, a sync in progress) carries a small dot that breathes: `.ld-breathe` in `assets/loaders.css`
+  (a soft halo that swells and settles every 2.4s, still under reduced motion). Finished or passive
+  states get a still dot or none. One breathing thing per view (`motion.md`).
 - Badge: 20 to 24px tall, 11 to 12px text weight 500, radius pill or r-sm, padding 0 8; tinted
   fill (status colour at 12 to 16%) + status-colour text at 4.5:1, or hairline outline. Sentence
   case. Badges label data, they never sit above headings.
@@ -306,6 +315,13 @@ Rules for every icon button:
 
 - Search field in the header with a `⌘K` / `Ctrl K` hint (kbd element: mono 11px, hairline, radius 4).
   Show the right modifier for the platform.
+- **Keycaps line up.** Every `kbd` in a view has the same height and a min-width equal to that
+  height (single characters are square), text centred. In a list of shortcuts the keys sit on one
+  grid, so each key position forms a straight column down the list: the modifiers ("Alt", "⌘") in
+  one column, the second keys in the next, whatever their width ("," or "1–9"). Use a shared grid
+  (`grid-template-columns: 1fr auto auto` on the list with `subgrid` rows, or fixed column widths),
+  never right-aligned free text where a wider key pushes its modifier out of line.
+  `layout_probe.py`: `kbd-align`.
 - Command menu (cmdk): a dialog 560 to 640 wide at 20vh from top, input 48px tall without border,
   hairline under it, grouped results with icons and shortcuts, recent items first, empty state
   with suggestions. Opens in 150ms (opacity + scale 0.98). Arrow keys, Enter, Escape.
@@ -348,6 +364,12 @@ Rules for every icon button:
 - Scrollbars: `scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;` on inner
   scroll areas; page scrollbar left native. `scrollbar-gutter: stable` on `html` to stop layout jumps
   when dialogs lock scroll.
+- **Inner scroll areas reserve their scrollbar too.** Any box that can scroll vertically (a dialog
+  or settings body, a tab panel, a sidebar, a drawer, a list pane) gets `scrollbar-gutter: stable`.
+  Otherwise switching from a tab that scrolls to one that does not adds or removes the scrollbar and
+  every control in the panel jumps sideways. Tabbed panels inside a dialog also keep one height
+  (the tallest tab's, or a fixed height with the body scrolling) so the dialog does not resize on
+  each tab. `ui_lint.py`: `scrollbar-shift`.
 - Hidden scrollbars only on horizontal rails that have visible edge fades and arrow buttons.
 - Selection: `::selection { background: color-mix(in oklch, var(--accent) 24%, transparent); }`.
 - Cursor: pointer on links and buttons only; `cursor: grab/grabbing` on draggable items

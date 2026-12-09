@@ -14,6 +14,9 @@ Findings:
   WARN  squeezed      a text block wraps to 4+ lines with under 9 characters per line
   WARN  heading-leak  an h1 to h4 inside a nav, aside, header or footer renders at 28px or more
   WARN  tracking      text under 24px with letter-spacing tighter than -0.02em
+  WARN  edge-divider  a list of rows draws a divider above its first item or below its last
+  WARN  row-heights   one row of a header or toolbar mixes boxed items of different heights
+  WARN  kbd-align     keycaps of different heights, or shortcut keys that drift out of line between rows
 Sideways-scrolling code blocks (pre) are fine. Mark a box that scrolls on purpose with data-scroll-ok.
 Local files are served over http://127.0.0.1 and measured inside an iframe of the exact width, so phone
 widths work even though headless Chrome will not open a window narrower than about 512px.
@@ -100,6 +103,81 @@ function probe(w) {
     if (own.trim().length < 6) continue;
     const s = style(el), fs = parseFloat(s.fontSize), ls = parseFloat(s.letterSpacing);
     if (!isNaN(ls) && fs < 24 && ls / fs < -0.02) { tight++; found.push({ level: 'WARN', rule: 'tracking', msg: sel(el) + ' has letter-spacing ' + (ls / fs).toFixed(3) + 'em at ' + Math.round(fs) + 'px. Tight tracking is for display sizes (24px and up); use 0 to -0.01em here (references/typography.md).' }); }
+  }
+  const line = (s, side) => parseFloat(s['border' + side + 'Width']) > 0 && s['border' + side + 'Style'] !== 'none';
+  let edges = 0;
+  for (const p of d.body.querySelectorAll('*')) {
+    if (edges >= 3) break;
+    if (p.tagName === 'TABLE' || p.tagName === 'THEAD' || p.tagName === 'TR') continue;
+    const kids = [...p.children].filter(visible);
+    if (kids.length < 3) continue;
+    let stacked = true;
+    for (let i = 1; i < kids.length; i++) if (kids[i].getBoundingClientRect().top < kids[i - 1].getBoundingClientRect().bottom - 1) { stacked = false; break; }
+    if (!stacked) continue;
+    const ks = kids.map(style);
+    if (ks.some(k => line(k, 'Left') || line(k, 'Right'))) continue;   /* boxed cards, not divided rows */
+    const ps = style(p), card = line(ps, 'Left') || line(ps, 'Right');
+    const tops = ks.slice(1).every(k => line(k, 'Top')), bottoms = ks.slice(0, -1).every(k => line(k, 'Bottom'));
+    if (!tops && !bottoms) continue;   /* not a divided list */
+    const above = line(ks[0], 'Top') || (!card && line(ps, 'Top'));
+    const below = line(ks[ks.length - 1], 'Bottom') || (!card && line(ps, 'Bottom'));
+    if (above || below) { edges++; found.push({ level: 'WARN', rule: 'edge-divider', msg: sel(p) + ' draws a divider ' + (above && below ? 'above its first item and below its last' : above ? 'above its first item' : 'below its last item') + ' (' + kids.length + ' rows): lines go between items only. Use `.divided > * + * { border-top }` (references/layout.md §4).' }); }
+  }
+  const isBoxed = (el) => {
+    const r = el.getBoundingClientRect();
+    if (r.height < 18 || r.height > 56 || r.width > 480) return false;
+    if (el.matches('input[type=checkbox],input[type=radio],input[type=range],[role=switch],kbd,img,svg')) return false;
+    if (/^(BUTTON|SELECT|INPUT)$/.test(el.tagName) || el.getAttribute('role') === 'button') return true;
+    const s = style(el), bg = s.backgroundColor;
+    return (bg && !/^rgba\(0, 0, 0, 0\)$|^transparent$/.test(bg)) || (line(s, 'Top') && line(s, 'Left'));
+  };
+  const seen = new Set();
+  let rowsFound = 0;
+  for (const bar of d.body.querySelectorAll('header,[role=toolbar],[class*=toolbar],[class*=topbar],[class*=header],[class*=actions]')) {
+    if (rowsFound >= 3 || !visible(bar)) continue;
+    const barH = bar.getBoundingClientRect().height;
+    const items = [];
+    for (const el of bar.querySelectorAll('*')) {
+      if (el === bar || !visible(el) || !isBoxed(el) || el.getBoundingClientRect().height >= barH - 2) continue;
+      if (items.some(o => o.contains(el))) continue;
+      items.push(el);
+    }
+    const groups = new Map();
+    for (const el of items) { const r = el.getBoundingClientRect(), k = Math.round((r.top + r.height / 2) / 8); (groups.get(k) || groups.set(k, []).get(k)).push(el); }
+    for (const g of groups.values()) {
+      if (g.length < 3) continue;
+      const hs = [...new Set(g.map(el => Math.round(el.getBoundingClientRect().height)))].sort((a, b) => a - b);
+      const key = g.map(sel).join('|');
+      if (hs.length > 1 && hs[hs.length - 1] - hs[0] > 1 && !seen.has(key)) {
+        seen.add(key); rowsFound++;
+        found.push({ level: 'WARN', rule: 'row-heights', msg: 'one row in ' + sel(bar) + ' mixes control heights ' + hs.join(', ') + 'px (' + g.slice(0, 5).map(sel).join(', ') + '): give every boxed item in the row one height, icon buttons square (references/layout.md §6b).' });
+      }
+    }
+  }
+  const caps = [...d.body.querySelectorAll('kbd')].filter(k => visible(k) && !k.querySelector('kbd'));
+  if (caps.length) {
+    const hs = [...new Set(caps.map(k => Math.round(k.getBoundingClientRect().height)))];
+    if (hs.length > 1) found.push({ level: 'WARN', rule: 'kbd-align', msg: 'keycaps have ' + hs.length + ' heights (' + hs.sort((a, b) => a - b).join(', ') + 'px): one height for every kbd (references/components.md §15).' });
+    const lists = new Map();
+    for (const combo of new Set(caps.map(k => k.parentElement))) {
+      const list = combo.parentElement && combo.parentElement.parentElement;
+      if (!list) continue;
+      (lists.get(list) || lists.set(list, []).get(list)).push(combo);
+    }
+    for (const [list, combos] of lists) {
+      if (combos.length < 3) continue;
+      const byCount = new Map();
+      for (const c of combos) { const ks = [...c.children].filter(x => x.tagName === 'KBD' && visible(x)); if (ks.length) (byCount.get(ks.length) || byCount.set(ks.length, []).get(ks.length)).push(ks); }
+      let off = 0;
+      for (const sets of byCount.values()) {
+        if (sets.length < 2) continue;
+        for (let i = 0; i < sets[0].length; i++) {
+          const xs = sets.map(ks => ks[i].getBoundingClientRect().left);
+          off = Math.max(off, Math.max(...xs) - Math.min(...xs));
+        }
+      }
+      if (off > 1.5) { found.push({ level: 'WARN', rule: 'kbd-align', msg: 'shortcut keys in ' + sel(list) + ' drift up to ' + Math.round(off) + 'px between rows: put the keys on one grid so each key position is a straight column (references/components.md §15).' }); break; }
+    }
   }
   return found;
 }

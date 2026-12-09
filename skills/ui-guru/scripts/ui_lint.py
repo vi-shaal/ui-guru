@@ -198,6 +198,8 @@ class Linter:
             self.has_reduced_motion = True
         shadow_count = 0
         menu_scale_line = 0
+        select_styled = 0
+        select_reset = False
         for sel, body, stack, off in self.css_rules(css):
             line = self.line_of(full, base_offset + off)
             sel_l = sel.lower()
@@ -292,6 +294,18 @@ class Linter:
             if ":hover" in sel_l and "hover: hover" not in ctx.replace("hover:hover", "hover: hover"):
                 if re.search(r"transform|translate|scale|box-shadow|background|color|border|opacity", body_l):
                     self.add("WARN", "hover-ungated", path, line, f"`{sel[:60]}` hover not inside @media (hover: hover) and (pointer: fine)")
+            # select keeps the browser's own arrow (its inset differs per browser)
+            if re.search(r"(?<![\w.#-])select(?![\w-])", sel_l) and re.search(r"padding|border|background", body_l):
+                select_styled = select_styled or line
+            if re.search(r"(?<![\w.#-])select(?![\w-])", sel_l) and re.search(r"appearance\s*:\s*(none|base-select)", body_l):
+                select_reset = True
+            # a vertical scroll area that does not reserve its scrollbar shifts when content stops scrolling
+            scrolls_y = re.search(r"overflow-y\s*:\s*(auto|scroll)", body_l) or (
+                re.search(r"(?<![-\w])overflow\s*:\s*(auto|scroll)\s*;?", body_l) and re.search(r"(?<![-\w])(max-)?height\s*:", body_l))
+            if scrolls_y and "scrollbar-gutter" not in body_l and not re.search(r"(?<![\w-])(html|body|:root|pre|code|textarea)(?![\w-])", sel_l):
+                self.add("WARN", "scrollbar-shift", path, line,
+                         f"`{sel[:60]}` scrolls vertically without `scrollbar-gutter: stable`: the content jumps sideways "
+                         "when it stops scrolling (switching tabs, filtering). references/components.md §18")
             # fonts
             for fm in re.finditer(r"(?:^|;|\s)(?:font-family|--font-[a-z-]*stack|--font-(?:display|text|sans|serif|body|heading))\s*:\s*([^;]+)", body, re.I):
                 self.check_font_stack(path, line, fm.group(1), sel)
@@ -309,6 +323,10 @@ class Linter:
             self.add("WARN", "popover-origin", path, menu_scale_line,
                      "a menu or popover scales in but no transform-origin is set: grow it from the trigger "
                      "(transform-origin: top left, or the side the trigger is on)")
+        if select_styled and not select_reset and not self.ignored(full, select_styled):
+            self.add("WARN", "select-arrow", path, select_styled,
+                     "a styled <select> keeps the browser's arrow: set `appearance: none` and place a chevron as far from the "
+                     "right edge as the text is from the left (references/components.md §4)")
         if shadow_count > 3:
             self.add("WARN", "shadow-overuse", path, 1, f"{shadow_count} resting elements have drop shadows: shadows only on floating layers")
 

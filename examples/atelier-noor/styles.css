@@ -129,11 +129,11 @@ h3 { font-family: var(--font-text); font-weight: 500; letter-spacing: -0.01em; }
 .section-head .lead { max-width: 46ch; }
 @media (max-width: 760px) { .section-head { grid-template-columns: 1fr; } }
 
-.class-list { border-top: 1px solid var(--ink); }
 .class-row {
   display: grid; grid-template-columns: 64px minmax(0, 1fr) 220px 120px; gap: 24px; align-items: baseline;
-  padding-block: 28px; border-bottom: 1px solid var(--line);
+  padding-block: 28px;
 }
+.class-row + .class-row { border-top: 1px solid var(--line); }
 .class-num { font-family: var(--font-display); font-style: italic; font-size: 1.75rem; color: var(--accent); }
 .class-row h3 { font-size: 1.375rem; }
 .class-row p { color: var(--ink-2); margin-top: 4px; max-width: 52ch; }
@@ -163,8 +163,9 @@ h3 { font-family: var(--font-text); font-weight: 500; letter-spacing: -0.01em; }
 
 .visit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 .visit-text h2 { margin-bottom: 20px; }
-.hours { margin-top: 36px; border-top: 1px solid var(--ink); }
-.hours div { display: flex; justify-content: space-between; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.hours { margin-top: 36px; }
+.hours div { display: flex; justify-content: space-between; padding-block: 14px; }
+.hours div + div { border-top: 1px solid var(--line); }
 .hours dt { color: var(--ink-2); }
 .address { margin-top: 20px; color: var(--ink-2); }
 .visit-photo { aspect-ratio: 4 / 5; margin: 0; }

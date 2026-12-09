@@ -245,7 +245,7 @@ h3 { font-size: var(--t-ui); font-weight: 600; letter-spacing: 0; }
 .scrim { position: absolute; inset: 0; background: oklch(0.2 0.008 60 / 0.32); animation: fade-in 200ms var(--ease-out) both; }
 .layer {
   grid-area: 1 / 1; position: relative;
-  width: min(560px, 100%); max-height: min(640px, calc(100dvh - 32px)); overflow: auto;
+  width: min(560px, 100%); max-height: min(640px, calc(100dvh - 32px)); overflow: auto; scrollbar-gutter: stable;
   border-radius: var(--r-lg); background: var(--ground); box-shadow: var(--shadow-pop);
   border: var(--hair) solid var(--line);
   transform-origin: 50% 0;

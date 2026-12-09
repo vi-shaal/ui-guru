@@ -68,6 +68,16 @@ No eyebrow above the title.
   (Use 0.5px only for dividers and large cards; buttons and inputs stay 1px for clarity.)
 - Never `outline` to draw an edge. Never `box-shadow: 0 0 0 1px` as a border ring. Never glowing
   borders. The only ring is the keyboard focus ring (see section 9).
+- **Dividers go between items, never at the ends.** In a list of rows (settings, shortcuts, menu
+  groups, table bodies, FAQ, pricing features) a line separates one item from the next: no line
+  above the first item and no line below the last. The container's own edge (a card border, a
+  ground change, the section's padding) closes the list. Draw it with the sibling selector so it
+  cannot go wrong when rows are added or filtered:
+```css
+.divided > * + * { border-top: var(--hair) solid var(--line); }   /* foundation.css; or gap + a divider element */
+```
+  Never `border-bottom` on every row, never `border-top` on every row. A table's header underline is
+  not a divider and stays. `layout_probe.py`: `edge-divider`.
 - Inner lines between items in a list: `border-top` on items except the first, or `divide-y` style,
   full width or inset to the text start (pick one per page).
 - Inside nested surfaces, one border per edge: never a bordered card inside a bordered card at
@@ -111,6 +121,16 @@ No eyebrow above the title.
   first` in Safari; otherwise negative indent of about 0.4em).
 - **Numbers in columns** align right with `tabular-nums`.
 - **Left edge:** headings, text, buttons and images share one left edge per column.
+
+## 6b. One height per row
+
+Every boxed item that sits in one row of a header, toolbar, filter bar or card footer shares one
+height: buttons, icon buttons (square, width = height), selects, segmented controls, inputs, chips,
+counts and "shared with" pills. Set it once (`--control-h: 32px` dense, `36px` default, `40px`
+touch) and use it for all of them; icon buttons are `--control-h` square. Text without a box (a
+page title, a breadcrumb) is centred on the same line. A row where a 24px chip sits next to a 28px
+icon button and a 36px button reads as unfinished even when nobody can say why.
+`layout_probe.py`: `row-heights`.
 
 ## 7. Header and footer layout
 
