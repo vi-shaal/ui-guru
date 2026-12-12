@@ -105,6 +105,9 @@ pass, fixed, or open (with a reason for the report).
 - [ ] A selected option has two cues (not colour alone); destructive actions sit apart and name what they delete.
 - [ ] Back, reload and return-from-detail keep scroll position and filters; reading text is 45 to 75 characters wide.
 - [ ] Small icon buttons have a 44px hit area; the common action is large, the risky one small and apart.
+- [ ] Submenus look like part of their parent (same surface, overlapped edge, parent row stays lit, chevron, ArrowRight/Left); no third level.
+- [ ] A picker opens focused on its filter; selected items regroup only on reopen; tooltips wait first, then show instantly between neighbours.
+- [ ] Motion exists only where it explains something; the rarely-used field is one step away, not on the main form.
 
 ## Files
 - [ ] The tree matches `project-structure.md` for this size and stack, or the project's own habits if it had some.

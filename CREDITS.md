@@ -1,6 +1,6 @@
 # Credits
 
-UI Guru is original work by [vishal-dcode](https://github.com/vishal-dcode), released under the [MIT licence](LICENSE).
+UI Guru is original work by [vi-shaal](https://github.com/vi-shaal), released under the [MIT licence](LICENSE).
 
 ## Inspiration
 

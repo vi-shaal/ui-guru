@@ -33,7 +33,7 @@ const out = opt('out', 'photos');
 const name = opt('name', query.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32));
 const orientation = opt('orientation', 'landscape');
 let provider = opt('provider', 'auto');
-const UA = 'ui-guru-photos/1.0 (+https://github.com/vishal-dcode/ui-guru)';
+const UA = 'ui-guru-photos/1.0 (+https://github.com/vi-shaal/ui-guru)';
 
 if (provider === 'auto') {
   provider = process.env.UNSPLASH_ACCESS_KEY ? 'unsplash' : process.env.PEXELS_API_KEY ? 'pexels' : 'openverse';

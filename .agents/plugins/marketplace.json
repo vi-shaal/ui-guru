@@ -4,7 +4,7 @@
   "plugins": [
     {
       "name": "ui-guru",
-      "source": { "source": "url", "url": "https://github.com/vishal-dcode/ui-guru.git" },
+      "source": { "source": "url", "url": "https://github.com/vi-shaal/ui-guru.git" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Design"
     }

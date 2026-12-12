@@ -123,8 +123,8 @@ Rules for every icon button:
 
 - **Name the action, not the picture**: `aria-label="Previous month"`, never "caret left" or
   "chevron". The SVG gets `aria-hidden="true"`; the button is a real `<button type="button">`.
-- **Tooltip** on hover and keyboard focus after 400 to 600ms (instant when moving between
-  neighbours), saying the same label plus its shortcut ("Previous month  ←"). Never the only place
+- **Tooltip** on hover and keyboard focus after 400 to 600ms (about 150ms for icons people use all
+  day, like a sidebar; instant when moving between neighbours), saying the same label plus its shortcut ("Previous month  ←"). Never the only place
   the meaning lives: on touch there is no tooltip, so the icon must be conventional.
 - **Size**: square 32 (dense), 36 or 40 (default); on touch the hit area is at least 44px (extend
   it with a pseudo-element if the visual stays 32). Icon 16 to 20px from the page's one library,
@@ -178,6 +178,17 @@ Rules for every icon button:
 - **Dropdown menu / context menu:** same popup recipe; items with an icon (16px), label, optional
   shortcut at the right in mono ink-3; separators as hairlines with 4px margin; destructive item
   last in negative colour; submenus open on hover with a safe triangle.
+- **Cascading menus: a submenu is the same menu, one level over.** Never open a second popup that
+  looks like a new object. The child uses the parent's surface (same fill, border, radius, padding,
+  shadow), starts at the parent row's top edge and overlaps the parent's edge by its padding plus
+  border so there is no gap to cross. The parent row stays highlighted while its child is open.
+  Open on hover after about 100 ms (instantly if a sibling submenu was just open), on click, Enter
+  and ArrowRight; close on ArrowLeft and Escape (focus returns to the parent row). Slide in 4px from
+  the parent side and fade in 120 ms, origin at the parent row; flip to the left near the viewport
+  edge and flip the slide with it. Show a chevron on rows that open one, a `aria-haspopup="menu"` and
+  `aria-expanded`. Keep the nesting to two levels; a third means the menu needs regrouping. On touch
+  and below 600px a submenu replaces the list in place (with a back row), it does not float. Kit:
+  `assets/menu.css`.
 
 ## 5. Checkbox, radio, switch, slider
 

@@ -34,7 +34,7 @@ and draws a heatmap of where visitors will likely look, to catch a main button t
 Run this in your project:
 
 ```bash
-npx skills add vishal-dcode/ui-guru
+npx skills add vi-shaal/ui-guru
 ```
 
 It adds the skill to every AI agent it finds, using the [`skills`](https://github.com/vercel-labs/skills) tool.
@@ -54,7 +54,7 @@ No account or API key is needed.
 Type these inside Claude Code:
 
 ```
-/plugin marketplace add vishal-dcode/ui-guru
+/plugin marketplace add vi-shaal/ui-guru
 /plugin install ui-guru@ui-guru
 ```
 
@@ -66,7 +66,7 @@ Type these inside Claude Code:
 First, add the plugin list:
 
 ```bash
-codex plugin marketplace add vishal-dcode/ui-guru
+codex plugin marketplace add vi-shaal/ui-guru
 ```
 
 Then open Plugins in the ChatGPT desktop app, choose **UI Guru** and install it.
@@ -78,14 +78,14 @@ Then open Plugins in the ChatGPT desktop app, choose **UI Guru** and install it.
 
 | Agent | Command |
 |---|---|
-| Claude Code | `npx skills add vishal-dcode/ui-guru -a claude-code` |
-| OpenAI Codex | `npx skills add vishal-dcode/ui-guru -a codex` |
-| Cursor | `npx skills add vishal-dcode/ui-guru -a cursor` |
-| Grok Build | `npx skills add vishal-dcode/ui-guru -a grok` |
-| Gemini CLI | `npx skills add vishal-dcode/ui-guru -a gemini-cli` |
-| GitHub Copilot | `npx skills add vishal-dcode/ui-guru -a github-copilot` |
-| Windsurf | `npx skills add vishal-dcode/ui-guru -a windsurf` |
-| Any other agent | `npx skills add vishal-dcode/ui-guru -a universal` |
+| Claude Code | `npx skills add vi-shaal/ui-guru -a claude-code` |
+| OpenAI Codex | `npx skills add vi-shaal/ui-guru -a codex` |
+| Cursor | `npx skills add vi-shaal/ui-guru -a cursor` |
+| Grok Build | `npx skills add vi-shaal/ui-guru -a grok` |
+| Gemini CLI | `npx skills add vi-shaal/ui-guru -a gemini-cli` |
+| GitHub Copilot | `npx skills add vi-shaal/ui-guru -a github-copilot` |
+| Windsurf | `npx skills add vi-shaal/ui-guru -a windsurf` |
+| Any other agent | `npx skills add vi-shaal/ui-guru -a universal` |
 
 Using a chat app that accepts skills? Zip the `skills/ui-guru` folder, upload it, and turn on code execution.
 
@@ -95,7 +95,7 @@ Using a chat app that accepts skills? Zip the `skills/ui-guru` folder, upload it
 <summary>Download it and link it</summary>
 
 ```bash
-git clone https://github.com/vishal-dcode/ui-guru
+git clone https://github.com/vi-shaal/ui-guru
 ```
 
 Then link the skill folder to your agent. For Claude Code on macOS or Linux:

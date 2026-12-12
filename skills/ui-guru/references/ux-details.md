@@ -133,3 +133,22 @@ These extend `motion.md` and `interaction-patterns.md`; the numbers live there.
   on filled buttons. A button that does not move under the thumb feels dead.
 - **The more often something is used, the less it should animate.** Keyboard-driven and
   high-frequency actions (a command menu, a list shortcut) get no entrance animation at all.
+
+## 6. Menus, pickers and the feel of a tool
+
+From a talk with the Linear team about why a work tool feels good. Same spirit as the rest of this file: small things, decided on purpose.
+
+- **A submenu is part of its parent menu.** Same surface, overlapping edge, parent row stays lit, no second shadow that reads as a new popup. Rules and numbers in `components.md` section 4; kit in `assets/menu.css`.
+- **Menus grow out of their trigger.** A menu that opens down and to the right animates down and to the right; one that flips left animates left. Moving the animation origin to the trigger is the cheapest polish there is.
+- **Do not close a submenu on a diagonal move.** Heading for the bottom of a submenu, the pointer crosses the rows above it. Keep it open while the pointer stays in the triangle toward the submenu (or give it a 100 ms grace).
+- **A picker opens ready to type.** Filter field focused, arrows move, Enter picks. Selected items are grouped at the top **only when the menu opens**; toggling an item inside an open menu never moves it, or the user has to hunt for it to undo a slip.
+- **Tooltip timing follows importance.** First hover waits (400 to 600 ms); the next neighbour shows at once, because the person is scanning. Icons used all day (sidebar, toolbar) get about 150 ms. Every icon-only control has one, with its shortcut.
+- **Hide the rare field, keep it one step away.** Optional things (a due date, a second owner) live in a submenu instead of on the form. What the screen makes easy is what people will use, so choose on purpose and write the choice in the report.
+- **The input's size says how much to write.** A two-line box gets a comment; a full editor gets an essay. Size the field for the answer you want and skip templates when free text is the goal.
+- **Animate to explain, not to decorate.** Dragging an item to a status shows where it lands; that earns motion. When every element moves the screen turns into a Christmas tree, and nothing is noticed. Pick the few things that need motion.
+- **State changes show on the control.** An icon that toggles a panel changes with the state; collapsed and open do not look the same. Mention the shortcut and "drag to resize" where they apply.
+- **Feel instant.** Show the result before the server answers (optimistic update with undo) and keep a local copy of what the screen needs so a click never opens a loading screen. If something must load, show a skeleton in the final shape.
+- **Tap and hold can mean different things.** A tap toggles; holding a key does a quick one-shot (hold to record, release to resume). Choose the behaviour that matches why the person did it, and say it in the hint.
+- **Reduce a big thing to its real size.** Show "12 meaningful lines of 400" in a title, not only the raw count, when the raw count scares people away from a task.
+- **Small fixes are real work.** Ship the polish pass: one quality fix per screen before calling it done, and record each in the report.
+

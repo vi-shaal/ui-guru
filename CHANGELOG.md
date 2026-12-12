@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Cascading menus and picker feel, from the Linear team's talk: a submenu is the same surface as its parent
+  (`components.md` §4, kit `assets/menu.css`), plus `ux-details.md` §6 (pickers, tooltip timing, motion with a
+  purpose, instant feel) and three checklist lines.
 - Six detail rules from real use, each with a check:
   - Dividers go between items only: no line above the first row or below the last (`layout.md` §4,
     `.divided` in `foundation.css`). `layout_probe.py`: `edge-divider`.

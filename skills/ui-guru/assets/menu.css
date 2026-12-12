@@ -1,0 +1,61 @@
+/* UI Guru menu kit: one menu, however deep it goes.
+   A submenu is part of the same surface as its parent, not a second popup.
+   Markup:
+     <div class="menu" role="menu">
+       <button class="menu-item" role="menuitem">Rename</button>
+       <div class="menu-sub">
+         <button class="menu-item" role="menuitem" aria-haspopup="menu" aria-expanded="false">
+           Open in <svg class="menu-chevron" aria-hidden="true">...</svg>
+         </button>
+         <div class="menu" role="menu"> ...items... </div>
+       </div>
+     </div>
+   Open a submenu on hover after ~100 ms (or on click, Enter, ArrowRight); close on ArrowLeft or Escape.
+   Pair it with the safe triangle so a diagonal mouse move does not close it. */
+
+.menu {
+  --menu-pad: 6px;
+  min-width: 200px;
+  padding: var(--menu-pad);
+  background: var(--ground, #fff);
+  border: 1px solid var(--line, oklch(0 0 0 / 0.1));
+  /* concentric: items are radius minus padding */
+  border-radius: calc(var(--r-sm, 8px) + var(--menu-pad));
+  box-shadow: var(--shadow-float, 0 1px 1px #0001, 0 4px 8px #0001, 0 16px 32px #0001);
+  z-index: var(--z-popover, 500);
+}
+
+.menu-item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  min-height: 34px; padding: 0 10px;
+  border: 0; border-radius: var(--r-sm, 8px);
+  background: transparent; color: inherit; font: inherit; text-align: start; cursor: default;
+}
+.menu-item:where(:hover, :focus-visible, [aria-expanded="true"]) { background: var(--ground-3, oklch(0 0 0 / 0.06)); outline: none; }
+.menu-item .menu-chevron { margin-inline-start: auto; width: 14px; height: 14px; opacity: 0.6; }
+.menu-item .menu-key { margin-inline-start: auto; font: 11px/1 var(--font-mono, ui-monospace, monospace); opacity: 0.55; }
+.menu hr, .menu-sep { height: 1px; margin: 4px -6px; border: 0; background: var(--line, oklch(0 0 0 / 0.1)); }
+
+/* The cascade: the child menu sits against the parent's edge, overlapping it by the parent's
+   padding plus its border, so the two read as one surface with no gap to cross. The parent row
+   stays highlighted while its child is open (aria-expanded above). */
+.menu-sub { position: relative; }
+.menu-sub > .menu {
+  position: absolute; top: calc(var(--menu-pad) * -1 - 1px); left: calc(100% - var(--menu-pad) - 1px);
+  transform-origin: top left;
+  /* a child opens fast and without a second shadow bloom */
+  box-shadow: var(--shadow-float, 0 1px 1px #0001, 0 4px 8px #0001, 0 16px 32px #0001);
+}
+.menu-sub:not(:hover, :focus-within, [data-open]) > .menu { display: none; }
+.menu-sub[data-flip] > .menu { left: auto; right: calc(100% - var(--menu-pad) - 1px); transform-origin: top right; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-sub:is(:hover, :focus-within, [data-open]) > .menu { animation: menu-in 120ms var(--ease-strong, cubic-bezier(0.22, 1, 0.36, 1)); }
+  @keyframes menu-in { from { opacity: 0; transform: translateX(-4px) scale(0.98); } }
+  .menu-sub[data-flip]:is(:hover, :focus-within, [data-open]) > .menu { animation-name: menu-in-flip; }
+  @keyframes menu-in-flip { from { opacity: 0; transform: translateX(4px) scale(0.98); } }
+}
+
+/* Safe triangle: the overlap above plus the 100 ms open and close delay cover short diagonal moves.
+   For tall submenus, keep the child open while the pointer stays inside the triangle from its last
+   position to the submenu's near corners (check it in a pointermove handler before closing). */

@@ -7,7 +7,7 @@ Usage:
 
 - Local files are served over a temporary http://127.0.0.1 server (ES modules do not load from
   file://). The server root is the page's folder unless --root is given (use --root when the page
-  links to ../ files).
+  links to files in a parent folder).
 - Uses a throwaway browser profile, so it works while your own browser is open.
 - Forces prefers-reduced-motion by default so scroll reveals are captured visible; pass --motion
   to capture with motion enabled. Reduced motion shows every reveal, so it cannot prove a reveal

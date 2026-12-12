@@ -197,15 +197,14 @@ from the style, a curve chosen per move, time from distance, a lead and a wideni
 most text cut on, one signature device). Helpers: `<skill>/assets/motion.js` (curves, `timeFor`,
 `cascade`, springs) and `<skill>/assets/reveal.js`. Smooth scroll: `references/smooth-scroll.md` and
 `<skill>/assets/smooth-scroll.js` (Lenis; marketing on, apps off). Hero pointer effects:
-`references/hero.md` and `<skill>/assets/hero-effects/` (preview: `demo.html`). Motion intensity
+`references/hero.md` and `<skill>/assets/hero-effects/` (preview: `assets/hero-effects-demo.html`). Motion intensity
 comes from the style file (1 = almost still, 5 = expressive); never exceed it. No preloader for show:
 a loading moment only covers a real wait, and the headline is readable anyway.
 
 ## Step 8: verify (never skip)
 
 Arm the finish check as soon as the first page file exists:
-`python <skill>/scripts/check.py --start index.html` (add `--root ..` when the page links to `../`
-files). From then on it runs by itself when you finish (Claude Code Stop hook): ui_lint, copy_lint,
+`python <skill>/scripts/check.py --start index.html` (add `--root` with the parent folder when the page links to files above its own folder). From then on it runs by itself when you finish (Claude Code Stop hook): ui_lint, copy_lint,
 contrast on every token pair, `layout_probe.py` (measures the rendered page at 1440 and 390: a page that scrolls
 sideways fails; squeezed columns, tables hiding their key columns, tight small tracking and oversized sidebar
 headings warn), screenshots at 1440 and 390 in `.ui-guru/shots`. While anything

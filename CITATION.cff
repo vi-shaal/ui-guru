@@ -3,8 +3,8 @@ message: "If you use UI Guru, please cite it as below."
 title: "UI Guru: the anti-slop UI/UX skill for AI coding agents"
 type: software
 authors:
-  - alias: vishal-dcode
-repository-code: "https://github.com/vishal-dcode/ui-guru"
+  - alias: vi-shaal
+repository-code: "https://github.com/vi-shaal/ui-guru"
 license: MIT
 version: 1.4.0
 date-released: "2026-12-08"

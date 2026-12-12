@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../foundation.css">
-<link rel="stylesheet" href="../motion.css">
-<link rel="stylesheet" href="border-beam.css">
+<link rel="stylesheet" href="foundation.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="hero-effects/border-beam.css">
 <style>
   :root {
     --font-display-stack: "Geist", ui-sans-serif, sans-serif;
@@ -82,14 +82,14 @@
 </main>
 
 <script type="module">
-  import { initSpotlight } from "./spotlight.js";
-  import { initDotField } from "./dot-field.js";
-  import { initTilt } from "./tilt.js";
-  import { initParallax } from "./parallax.js";
-  import { initMagnetic } from "./magnetic.js";
-  import { initImageTrail } from "./image-trail.js";
-  import { initPointerGlow } from "./pointer-glow.js";
-  import { initShaderWaves } from "./shader-waves.js";
+  import { initSpotlight } from "./hero-effects/spotlight.js";
+  import { initDotField } from "./hero-effects/dot-field.js";
+  import { initTilt } from "./hero-effects/tilt.js";
+  import { initParallax } from "./hero-effects/parallax.js";
+  import { initMagnetic } from "./hero-effects/magnetic.js";
+  import { initImageTrail } from "./hero-effects/image-trail.js";
+  import { initPointerGlow } from "./hero-effects/pointer-glow.js";
+  import { initShaderWaves } from "./hero-effects/shader-waves.js";
 
   const $ = (s) => document.querySelector(s);
   initSpotlight($("#fx-spotlight"), { radius: 220 });

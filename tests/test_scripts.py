@@ -368,6 +368,16 @@ from snap import find_browser  # noqa: E402
 
 
 @unittest.skipUnless(find_browser(), "no Chrome, Edge or Chromium")
+class MenuKitTests(unittest.TestCase):
+    def test_submenu_is_part_of_the_parent_surface(self):
+        css = (SKILL / "assets" / "menu.css").read_text(encoding="utf-8")
+        for needle in (".menu-sub > .menu", "aria-expanded", "data-flip", "prefers-reduced-motion",
+                       "var(--shadow-float"):
+            self.assertIn(needle, css)
+        doc = (SKILL / "references" / "components.md").read_text(encoding="utf-8")
+        self.assertIn("Cascading menus", doc)
+
+
 class LayoutProbe(Tmp):
     def probe(self, name: str, body: str, css: str = "", widths: str = "390") -> subprocess.CompletedProcess:
         f = self.dir / name
